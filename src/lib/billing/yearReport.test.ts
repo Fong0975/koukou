@@ -5,6 +5,7 @@ import type { ExchangeRateDto, SubscriptionDto } from "@/types/dto";
 import type { Occurrence } from "./billingOccurrences";
 import { totalsByCategory } from "./billingSummary";
 import {
+  byTwdCentsDesc,
   foldGroupShares,
   groupShares,
   monthlyTotals,
@@ -196,28 +197,57 @@ describe("yearHighlights", () => {
   }
 });
 
+describe("byTwdCentsDesc", () => {
+  const tests = [
+    { name: "the larger total first", a: 500, b: 100, expected: "a first" },
+    { name: "the smaller total last", a: 100, b: 500, expected: "b first" },
+    { name: "equal totals tie", a: 100, b: 100, expected: "tie" },
+    { name: "an unknown total after a known one", a: null, b: 0, expected: "b first" },
+    { name: "a known total before an unknown one", a: 0, b: null, expected: "a first" },
+    { name: "unknown totals tie", a: null, b: null, expected: "tie" },
+  ] as const;
+
+  for (const tt of tests) {
+    it(tt.name, () => {
+      const order = Math.sign(byTwdCentsDesc({ twdCents: tt.a }, { twdCents: tt.b }));
+
+      expect(order === 0 ? "tie" : order < 0 ? "a first" : "b first").toBe(tt.expected);
+    });
+  }
+});
+
 describe("groupShares", () => {
-  // 音樂: Spotify 496; 影音串流: Netflix 390 + 健身房 999.50.
+  // 音樂: Spotify 496 (or Apple 390); 影音串流: Netflix 390 + 健身房 999.50.
   const occurrences = [charge(netflix, "2026-01-01"), charge(gym, "2026-01-05"), charge(spotify, "2026-01-05")];
+  const appleAsMusic = makeSubscription({ ...apple, category: spotify.category });
 
   const tests = [
     { name: "no groups", occurrences: [], rates: null, expected: [] },
     {
-      name: "converts each group and shares the whole",
+      name: "converts each group, shares the whole and puts the largest first",
       occurrences,
       rates,
       expected: [
-        { label: "音樂", twdCents: 49600, share: 49600 / 188550 },
         { label: "影音串流", twdCents: 138950, share: 138950 / 188550 },
+        { label: "音樂", twdCents: 49600, share: 49600 / 188550 },
       ],
     },
     {
-      name: "shares are 0 while a group cannot be converted",
+      name: "groups that cannot be converted come last with a share of 0",
       occurrences,
       rates: null,
       expected: [
-        { label: "音樂", twdCents: null, share: 0 },
         { label: "影音串流", twdCents: 138950, share: 0 },
+        { label: "音樂", twdCents: null, share: 0 },
+      ],
+    },
+    {
+      name: "equal totals keep their given order",
+      occurrences: [charge(netflix, "2026-01-01"), charge(appleAsMusic, "2026-01-05")],
+      rates: null,
+      expected: [
+        { label: "音樂", twdCents: 39000, share: 0.5 },
+        { label: "影音串流", twdCents: 39000, share: 0.5 },
       ],
     },
   ];
