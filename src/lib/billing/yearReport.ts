@@ -139,11 +139,23 @@ export function yearHighlights(months: MonthTotal[], occurrences: Occurrence[]):
 }
 
 /**
+ * Compares two entries so the larger TWD total comes first; entries without one yet come last.
+ *
+ * @param a - One entry.
+ * @param b - The other entry.
+ * @returns A negative number when `a` sorts first, positive when `b` does, 0 when they tie.
+ */
+export function byTwdCentsDesc(a: { twdCents: number | null }, b: { twdCents: number | null }): number {
+  return (b.twdCents ?? -1) - (a.twdCents ?? -1);
+}
+
+/**
  * Adds TWD totals and shares to group subtotals.
  *
  * @param groups - Subtotals such as {@link totalsByCategory}'s.
  * @param rates - The year's rates, or null when they are not loaded.
- * @returns The groups in the same order.
+ * @returns The groups, largest TWD total first; ties keep their given order, and groups that cannot be
+ *   converted yet come last.
  */
 export function groupShares(groups: GroupTotal[], rates: ExchangeRateDto[] | null): GroupShare[] {
   const converted = groups.map(({ key, label, icon, totals, occurrences }) => ({
@@ -154,7 +166,7 @@ export function groupShares(groups: GroupTotal[], rates: ExchangeRateDto[] | nul
     twdCents: reportTwdCents(occurrences, rates),
   }));
   const whole = sumIfAllKnown(converted.map((group) => group.twdCents));
-  return converted.map((group) => ({ ...group, share: shareOf(group.twdCents, whole) }));
+  return converted.sort(byTwdCentsDesc).map((group) => ({ ...group, share: shareOf(group.twdCents, whole) }));
 }
 
 /** Key of the group that {@link foldGroupShares} merges the smallest groups into. */
@@ -173,7 +185,7 @@ export function foldGroupShares(groups: GroupShare[], slots: number): GroupShare
 
   const kept = new Set(
     [...groups]
-      .sort((a, b) => (b.twdCents ?? 0) - (a.twdCents ?? 0))
+      .sort(byTwdCentsDesc)
       .slice(0, slots - 1)
       .map((group) => group.key),
   );
@@ -205,7 +217,7 @@ export function subscriptionRanking(occurrences: Occurrence[], rates: ExchangeRa
       totals: totalByCurrency([[subscription.currency, totalCents]]),
       twdCents: reportTwdCents(charges, rates),
     }))
-    .sort((a, b) => (b.twdCents ?? -1) - (a.twdCents ?? -1) || a.subscription.name.localeCompare(b.subscription.name));
+    .sort((a, b) => byTwdCentsDesc(a, b) || a.subscription.name.localeCompare(b.subscription.name));
   const top = ranked[0]?.twdCents ?? null;
   return ranked.map((entry) => ({ ...entry, share: shareOf(entry.twdCents, top) }));
 }
