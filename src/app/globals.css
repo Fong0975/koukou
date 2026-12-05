@@ -295,6 +295,16 @@ body {
     border-radius: 0.75rem;
     font-size: 0.8125rem;
   }
+  /*
+   * iOS WebKit draws date/time inputs as native controls whose width ignores the author's
+   * width and box-sizing, so a full-width field overflows its container by its padding.
+   * Dropping the native appearance makes them size like text inputs; the picker still opens.
+   */
+  .field:is([type="date"], [type="time"], [type="month"], [type="datetime-local"]) {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+  }
   .field:focus-visible {
     outline-offset: 0;
     border-color: var(--color-leaf-600);
