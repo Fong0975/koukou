@@ -1,6 +1,6 @@
 {
   "name": "koukou",
-  "version": "1.19.5",
+  "version": "1.19.6",
   "private": true,
   "description": "KouKou - a cute ledger for recurring payments",
   "scripts": {
