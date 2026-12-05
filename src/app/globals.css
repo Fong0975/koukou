@@ -62,6 +62,22 @@ body {
   outline-offset: 2px;
 }
 
+/* A dialog only takes focus as a container when it opens; its controls keep their own ring. */
+dialog:focus-visible {
+  outline: none;
+}
+
+/*
+ * WebKit does not focus buttons on tap, so focus restored by script after a dialog closes
+ * is treated as keyboard focus and shows a ring. Touch-only devices have no keyboard
+ * navigation to show it for; text fields keep theirs.
+ */
+@media (hover: none) and (pointer: coarse) {
+  :focus-visible:not(.field) {
+    outline: none;
+  }
+}
+
 /*
  * Thin, leaf-tinted scrollbars on every scrolling area. Chromium and Safari use the
  * ::-webkit-scrollbar parts, which also allow a track margin (see .dialog-body); setting
