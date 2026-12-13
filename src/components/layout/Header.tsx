@@ -13,13 +13,14 @@ interface HeaderProps {
   onImportFile: (file: File) => Promise<void>;
   /** Version label shown next to the brand; defaults to the running build's version. */
   versionLabel?: string;
-  /** Receives the empty row at the bottom of the header, where the month bar is rendered as part of the same block. */
+  /** Receives the empty slot in the header where the month bar is rendered as part of the same block. */
   toolbarSlotRef?: (element: HTMLDivElement | null) => void;
 }
 
 /**
  * Top bar with the KouKou brand, the app version, the menu (notification settings and backups) and the
- * buttons that open the annual report (in the menu on narrow screens) and the full subscription list.
+ * buttons that open the annual report (in the menu on narrow screens) and the full subscription list. The
+ * month bar sits between the brand and the buttons, or on a row of its own where they do not fit side by side.
  *
  * @param props.onOpenList - Opens the subscription list dialog.
  * @param props.onOpenReport - Opens the annual report dialog.
@@ -27,7 +28,7 @@ interface HeaderProps {
  * @param props.onExport - Saves all data to a backup file.
  * @param props.onImportFile - Reads a chosen backup file.
  * @param props.versionLabel - Overrides the displayed version (used by tests).
- * @param props.toolbarSlotRef - Receives the slot row inside the header for the month bar.
+ * @param props.toolbarSlotRef - Receives the slot inside the header for the month bar.
  */
 export function Header({
   onOpenList,
@@ -40,7 +41,7 @@ export function Header({
 }: HeaderProps) {
   return (
     <header className="relative z-20 shrink-0">
-      <div className="flex items-center justify-between gap-3 py-2">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-2 min-[56rem]:grid-cols-[1fr_auto_1fr]">
         <div className="flex items-center gap-2">
           <Image src="/logo192.png" alt="" width={40} height={40} priority className="cycle-turn" />
           {/* One baseline row so the subtitle and the version badge sit on the same text line. */}
@@ -54,7 +55,11 @@ export function Header({
             </span>
           </div>
         </div>
-        <div className="flex items-center gap-1">
+        <div
+          ref={toolbarSlotRef}
+          className="col-span-2 row-start-2 min-[56rem]:col-span-1 min-[56rem]:col-start-2 min-[56rem]:row-start-1"
+        />
+        <div className="flex items-center gap-1 justify-self-end min-[56rem]:col-start-3 min-[56rem]:row-start-1">
           <DataMenu
             onOpenReport={onOpenReport}
             onOpenSettings={onOpenSettings}
@@ -78,7 +83,6 @@ export function Header({
           </button>
         </div>
       </div>
-      <div ref={toolbarSlotRef} />
     </header>
   );
 }

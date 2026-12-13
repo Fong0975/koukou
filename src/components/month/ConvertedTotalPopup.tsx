@@ -1,5 +1,5 @@
 import type { ConvertedPart } from "@/lib/format/money";
-import { HoverTapPopup, type PopupAlign } from "../ui/HoverTapPopup";
+import { HoverTapPopup, type PopupAlign, type PopupPlacement } from "../ui/HoverTapPopup";
 import { InfoIcon } from "../ui/Icons";
 
 interface ConvertedTotalPopupProps {
@@ -8,6 +8,8 @@ interface ConvertedTotalPopupProps {
   /** The per-currency amounts it was converted from. */
   breakdown: ConvertedPart[];
   align: PopupAlign;
+  /** Side of the total the popup opens on. */
+  placement?: PopupPlacement;
   /** Extra classes for the wrapper, e.g. alignment or text size. */
   className?: string;
 }
@@ -20,13 +22,15 @@ interface ConvertedTotalPopupProps {
  * @param props.total - The converted total.
  * @param props.breakdown - The original amounts.
  * @param props.align - Edge the popup lines up with.
+ * @param props.placement - Side the popup opens on.
  * @param props.className - Extra classes for the wrapper.
  */
-export function ConvertedTotalPopup({ total, breakdown, align, className = "" }: ConvertedTotalPopupProps) {
+export function ConvertedTotalPopup({ total, breakdown, align, placement, className = "" }: ConvertedTotalPopupProps) {
   return (
     <HoverTapPopup
       label={`${total}，查看換算前金額`}
       align={align}
+      placement={placement}
       className={`flex font-num tabular-nums ${className}`}
       triggerClassName="inline-flex items-center gap-1 rounded-control"
       trigger={

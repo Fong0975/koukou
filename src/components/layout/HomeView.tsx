@@ -52,7 +52,7 @@ export function HomeView() {
 
   return (
     <div className="flex h-dvh flex-col pt-3">
-      <div className="mx-auto w-full max-w-7xl shrink-0 px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-[110rem] shrink-0 px-4 sm:px-6">
         <Header
           onOpenList={dialogs.openList}
           onOpenReport={dialogs.openReport}
@@ -64,8 +64,8 @@ export function HomeView() {
       </div>
 
       {/* The only scrolling region, full viewport width so its scrollbar sits at the window edge. */}
-      <main className="mt-2 min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-7xl px-4 pt-2 pb-16 sm:px-6">
+      <main className="mt-1 min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto max-w-[110rem] px-4 pt-2 pb-16 sm:px-6 xl:h-full xl:pb-3">
           <CalendarSection
             toolbarSlot={toolbarSlot}
             items={subscriptions.items}

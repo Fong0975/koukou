@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LoadStatus } from "@/hooks/useApiResource";
-import { expandCard } from "@/test/collapsibleCard";
 import { makeSubscription } from "@/test/fixtures";
 import { reserveDetailText } from "@/test/reserveDetail";
 import type { ExchangeRateDto, SubscriptionDto } from "@/types/dto";
@@ -39,12 +38,10 @@ const phone = makeSubscription({
 });
 const rates: ExchangeRateDto[] = [{ date: "2026-01-01", rate: 32 }];
 
-/** Headings of the cards under the calendar, in document order. */
-const cardHeadings = () =>
-  screen
-    .getAllByRole("heading", { level: 2 })
-    .map((heading) => heading.textContent)
-    .slice(1);
+const openTab = (label: string) => fireEvent.click(screen.getByRole("tab", { name: new RegExp(`^${label}`) }));
+const panel = () => screen.getByRole("tabpanel");
+/** The figure shown after a label of the overview or a footer. */
+const figure = (label: string) => screen.getByText(label).nextElementSibling;
 
 describe("CalendarSection", () => {
   beforeEach(() => {
@@ -88,12 +85,11 @@ describe("CalendarSection", () => {
       expectDom: () => {
         expect(screen.getByRole("heading", { name: "2026 年 10 月" })).toBeInTheDocument();
         expect(screen.getByRole("cell", { name: "16 日（今天）" })).toBeInTheDocument();
-        expect(screen.getByText("2026 年度總計").nextElementSibling).toHaveTextContent("NT$ 390");
+        expect(figure("2026 年度總計")).toHaveTextContent("NT$ 390");
         expect(screen.getByRole("cell", { name: "5 日" })).toBeInTheDocument();
-        expect(screen.getByText("這個月沒有扣款。")).toBeInTheDocument();
-        expect(screen.getByText("共 0 次扣款，來自 0 個項目")).toBeInTheDocument();
-        expect(screen.queryByRole("list", { name: "本月預扣" })).not.toBeInTheDocument();
-        expect(screen.getByRole("region", { name: "本月到期" })).toHaveTextContent("這個月沒有到期的項目。");
+        expect(panel()).toHaveTextContent("這個月沒有扣款。");
+        expect(screen.getByText("共 0 次扣款")).toBeInTheDocument();
+        expect(figure("本月到期")).toHaveTextContent("0 項");
       },
       expectedRateRequest: [2026, false],
     },
@@ -103,19 +99,16 @@ describe("CalendarSection", () => {
       items: [netflix, spotify],
       rates,
       expectDom: () => {
-        expect(screen.getByRole("region", { name: "本月扣款" })).toHaveTextContent("US$ 10.00≈ NT$ 320");
-        expect(screen.getByText("本月總計").nextElementSibling?.textContent).toBe("NT$ 320");
-        expect(screen.getByText("2026 年度總計").nextElementSibling?.textContent).toBe("NT$ 4,230");
-        expect(screen.getByText("扣款小計").nextElementSibling?.textContent).toBe("NT$ 320");
-        expandCard("本月總結");
-        // The month's only foreign charge makes the charge list subtotal, the headline, its category and its
-        // payment method all NT$ 320.
-        for (const [total, count] of [
-          ["NT$ 320", 4],
-          ["NT$ 4,230", 1],
-        ] as const) {
-          expect(screen.getAllByRole("button", { name: `${total}，查看換算前金額` })).toHaveLength(count);
-        }
+        expect(panel()).toHaveTextContent("US$ 10.00≈ NT$ 320");
+        expect(figure("本月總計")?.textContent).toBe("NT$ 320");
+        expect(figure("2026 年度總計")?.textContent).toBe("NT$ 4,230");
+        expect(figure("扣款小計")?.textContent).toBe("NT$ 320");
+        const popups = (total: string) => screen.queryAllByRole("button", { name: `${total}，查看換算前金額` });
+        // The headline and the charge subtotal, then the headline, the category and the payment method.
+        expect(popups("NT$ 320")).toHaveLength(2);
+        expect(popups("NT$ 4,230")).toHaveLength(1);
+        openTab("小計");
+        expect(popups("NT$ 320")).toHaveLength(3);
       },
       expectedRateRequest: [2026, true],
     },
@@ -124,8 +117,8 @@ describe("CalendarSection", () => {
       status: "ready",
       items: [spotify],
       expectDom: () => {
-        expect(screen.getByRole("region", { name: "本月扣款" })).not.toHaveTextContent("≈");
-        expect(screen.getByText("本月總計").nextElementSibling).toHaveTextContent("US$ 10.00");
+        expect(panel()).not.toHaveTextContent("≈");
+        expect(figure("本月總計")).toHaveTextContent("US$ 10.00");
       },
       expectedRateRequest: [2026, true],
     },
@@ -134,12 +127,13 @@ describe("CalendarSection", () => {
       status: "ready",
       items: [domain],
       expectDom: () => {
-        expect(screen.getByText("本月總計").nextElementSibling).toHaveTextContent("NT$ 1,000");
-        expandCard("本月預扣");
+        expect(figure("本月總計")).toHaveTextContent("NT$ 1,000");
+        expect(figure("本月預扣")).toHaveTextContent("NT$ 84");
+        openTab("預扣");
         expect(screen.getByRole("list", { name: "本月預扣" })).toHaveTextContent(
-          `網域${reserveDetailText(2027, "1/12", "NT$ 83.3")}NT$ 84`,
+          `🎬 網域NT$ 84${reserveDetailText("1/12", "2027/10/11")}`,
         );
-        expect(screen.getByText("預留小計").nextElementSibling).toHaveTextContent("NT$ 84");
+        expect(figure("預留小計")).toHaveTextContent("NT$ 84");
       },
     },
     {
@@ -149,15 +143,11 @@ describe("CalendarSection", () => {
       act: () => fireEvent.click(screen.getByRole("button", { name: "上個月" })),
       expectDom: () => {
         expect(screen.getByRole("heading", { name: "2026 年 9 月" })).toBeInTheDocument();
-        expandCard("本月預扣");
-        expect(screen.getByRole("list", { name: "本月預扣" })).toHaveTextContent("2026 年度 · 第 12/12 期");
+        openTab("預扣");
+        expect(screen.getByRole("list", { name: "本月預扣" })).toHaveTextContent(
+          reserveDetailText("12/12", "2026/10/11"),
+        );
       },
-    },
-    {
-      name: "places expiries and reserves before the charge list and the summary",
-      status: "ready",
-      items: [domain],
-      expectDom: () => expect(cardHeadings()).toEqual(["本月到期", "本月預扣", "本月扣款", "本月總結"]),
     },
     {
       name: "a contract ending this month is marked and listed, and stops charging after it",
@@ -166,9 +156,10 @@ describe("CalendarSection", () => {
       expectDom: () => {
         expect(screen.getByRole("cell", { name: "20 日：到期：中華電信" })).toBeInTheDocument();
         expect(screen.getByRole("cell", { name: "25 日" })).toBeInTheDocument();
-        expandCard("本月到期");
-        expect(screen.getByRole("list", { name: "到期項目" }).textContent).toBe("中華電信10/20（二）");
-        expect(screen.getByText("這個月沒有扣款。")).toBeInTheDocument();
+        expect(figure("本月到期")).toHaveTextContent("1 項");
+        expect(panel()).toHaveTextContent("這個月沒有扣款。");
+        openTab("到期");
+        expect(screen.getByRole("list", { name: "到期項目" }).textContent).toBe("🎬 中華電信10/20（二）");
       },
     },
     {
@@ -186,8 +177,9 @@ describe("CalendarSection", () => {
         expect(screen.getByRole("heading", { name: "2026 年 11 月" })).toBeInTheDocument();
         expect(screen.getByRole("cell", { name: "5 日：Netflix" })).toBeInTheDocument();
         expect(screen.queryByRole("cell", { name: /今天/ })).not.toBeInTheDocument();
-        expect(screen.getByRole("region", { name: "本月扣款" })).toHaveTextContent("Netflix");
-        expect(screen.getByText("共 1 次扣款，來自 1 個項目")).toBeInTheDocument();
+        expect(panel()).toHaveTextContent("Netflix");
+        // The month's and the year's counts, this being the only charge of the year.
+        expect(screen.getAllByText("共 1 次扣款")).toHaveLength(2);
       },
     },
     {

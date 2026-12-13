@@ -18,7 +18,7 @@ interface MonthToolbarProps {
  */
 export function MonthToolbar({ titleId, cursor, today, onChange }: MonthToolbarProps) {
   return (
-    <div className="flex items-center justify-center gap-1 pt-1 pb-2">
+    <div className="flex items-center justify-center gap-1">
       <button type="button" className="icon-btn" onClick={() => onChange(shiftMonth(cursor, -1))} aria-label="上個月">
         <ChevronLeftIcon />
       </button>

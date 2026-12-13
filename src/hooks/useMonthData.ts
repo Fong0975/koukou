@@ -13,12 +13,12 @@ import { useYearRates } from "./useYearRates";
 
 /**
  * Derives everything the home calendar shows for one month: its charges, contract expiries and amortized
- * reserves, plus the totals of its year. When that year has foreign charges or the month foreign reserves,
+ * reserves, plus the totals and charge count of its year. When that year has foreign charges or the month foreign reserves,
  * the year's exchange rates are fetched so the amounts can be converted to TWD.
  *
  * @param items - All subscriptions.
  * @param cursor - The shown month, or null before the client knows the date (everything is then empty).
- * @returns The month's lists, the year's per-currency and TWD totals, and the year's rates (null until loaded
+ * @returns The month's lists, the year's charge count and per-currency and TWD totals, and the year's rates (null until loaded
  *   or when not needed).
  */
 export function useMonthData(items: SubscriptionDto[], cursor: YearMonth | null) {
@@ -40,5 +40,5 @@ export function useMonthData(items: SubscriptionDto[], cursor: YearMonth | null)
   const rates = useYearRates(year, needsRates);
   const yearTwdCents = useMemo(() => convertedTwdCents(yearCharges, rates), [yearCharges, rates]);
 
-  return { occurrences, reserves, expiries, yearTotal, yearTwdCents, rates };
+  return { occurrences, reserves, expiries, yearCount: yearCharges.length, yearTotal, yearTwdCents, rates };
 }

@@ -1,12 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import {
-  formatDays,
-  formatReserve,
-  formatReserveDetail,
-  formatSchedule,
-  formatSubscriptionStatus,
-} from "./subscription";
+import { formatDays, formatReserve, formatSchedule, formatSubscriptionStatus } from "./subscription";
 
 describe("formatSchedule", () => {
   const tests = [
@@ -68,78 +62,14 @@ describe("formatSubscriptionStatus", () => {
 
 describe("formatReserve", () => {
   const tests = [
-    {
-      name: "TWD fractional average shows the rounded-up amount and the average",
-      currency: "TWD",
-      reserveCents: 8400,
-      averageCents: 100000 / 12,
-      expected: { amount: "NT$ 84", average: "NT$ 83.3" },
-    },
-    {
-      name: "whole average reads the same as the amount",
-      currency: "TWD",
-      reserveCents: 10000,
-      averageCents: 10000,
-      expected: { amount: "NT$ 100", average: "NT$ 100" },
-    },
-    {
-      name: "average rounding up to a whole number keeps one decimal",
-      currency: "TWD",
-      reserveCents: 8400,
-      averageCents: 100750 / 12,
-      expected: { amount: "NT$ 84", average: "NT$ 84.0" },
-    },
-    {
-      name: "groups thousands",
-      currency: "TWD",
-      reserveCents: 125000,
-      averageCents: 1499880 / 12,
-      expected: { amount: "NT$ 1,250", average: "NT$ 1,249.9" },
-    },
-    {
-      name: "USD shows a whole amount without cents",
-      currency: "USD",
-      reserveCents: 900,
-      averageCents: 9999 / 12,
-      expected: { amount: "US$ 9", average: "US$ 8.3" },
-    },
+    { name: "TWD", currency: "TWD", reserveCents: 8400, expected: "NT$ 84" },
+    { name: "groups thousands", currency: "TWD", reserveCents: 125000, expected: "NT$ 1,250" },
+    { name: "USD shows a whole amount without cents", currency: "USD", reserveCents: 900, expected: "US$ 9" },
   ] as const;
 
   for (const tt of tests) {
     it(tt.name, () => {
-      expect(formatReserve(tt.currency, tt.reserveCents, tt.averageCents)).toEqual(tt.expected);
-    });
-  }
-});
-
-describe("formatReserveDetail", () => {
-  const tests = [
-    {
-      name: "first installment",
-      chargeYear: 2026,
-      installment: 1,
-      average: "NT$ 83.3",
-      expected: { full: ["2026 年度", "第 1/12 期", "月均 NT$ 83.3"], compact: ["2026 年 1/12 期", "NT$ 83.3/月"] },
-    },
-    {
-      name: "a middle installment of a foreign reserve",
-      chargeYear: 2027,
-      installment: 3,
-      average: "US$ 8.3",
-      expected: { full: ["2027 年度", "第 3/12 期", "月均 US$ 8.3"], compact: ["2027 年 3/12 期", "US$ 8.3/月"] },
-    },
-    {
-      name: "last installment",
-      chargeYear: 2027,
-      installment: 12,
-      average: "NT$ 100",
-      expected: { full: ["2027 年度", "第 12/12 期", "月均 NT$ 100"], compact: ["2027 年 12/12 期", "NT$ 100/月"] },
-    },
-  ];
-
-  for (const tt of tests) {
-    it(tt.name, () => {
-      expect(formatReserveDetail(tt.chargeYear, tt.installment, tt.average)).toEqual(tt.expected);
+      expect(formatReserve(tt.currency, tt.reserveCents)).toEqual(tt.expected);
     });
   }
 });
