@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { Reserve } from "@/lib/billing/amortization";
-import { makeSubscription } from "@/test/fixtures";
+import { makeCategory, makeSubscription } from "@/test/fixtures";
 import { reserveDetailText } from "@/test/reserveDetail";
 import type { ExchangeRateDto } from "@/types/dto";
 import { MonthReserveItem } from "./MonthReserveItem";
@@ -23,15 +23,15 @@ const usdReserve = reserve({ subscription: cloud, reserveCents: 2100, averageCen
 describe("MonthReserveItem", () => {
   const tests: { name: string; reserve: Reserve; rates?: ExchangeRateDto[]; expected: string }[] = [
     {
-      name: "a TWD reserve shows its term, installment and average under the name",
+      name: "a TWD reserve shows the amount, then its installment and charge date",
       reserve: reserve({ subscription: domain }),
-      expected: `網域${reserveDetailText(2027, "3/12", "NT$ 83.3")}NT$ 84`,
+      expected: `🎬 網域NT$ 84${reserveDetailText("3/12", "2027/03/01")}`,
     },
     {
-      name: "a whole average reads the same as the amount",
+      name: "the last installment of a TWD reserve shows no TWD line",
       reserve: reserve({ subscription: domain, installment: 12, reserveCents: 10000, averageCents: 10000 }),
       rates: [{ date: "2026-01-01", rate: 31.5 }],
-      expected: `網域${reserveDetailText(2027, "12/12", "NT$ 100")}NT$ 100`,
+      expected: `🎬 網域NT$ 100${reserveDetailText("12/12", "2027/03/01")}`,
     },
     {
       // US$ 21 × 31.32 = 657.72 → NT$ 658, using the latest rate before the 2027-03-01 charge.
@@ -41,12 +41,17 @@ describe("MonthReserveItem", () => {
         { date: "2026-01-01", rate: 31.5 },
         { date: "2026-11-01", rate: 31.32 },
       ],
-      expected: `雲端空間${reserveDetailText(2027, "3/12", "US$ 20.8")}US$ 21≈ NT$ 658`,
+      expected: `🎬 雲端空間US$ 21${reserveDetailText("3/12", "2027/03/01")}≈ NT$ 658`,
     },
     {
       name: "a foreign reserve without rates shows no TWD amount",
       reserve: usdReserve,
-      expected: `雲端空間${reserveDetailText(2027, "3/12", "US$ 20.8")}US$ 21`,
+      expected: `🎬 雲端空間US$ 21${reserveDetailText("3/12", "2027/03/01")}`,
+    },
+    {
+      name: "a category without an icon leaves just the name",
+      reserve: reserve({ subscription: makeSubscription({ name: "網域", category: makeCategory({ icon: null }) }) }),
+      expected: `網域NT$ 84${reserveDetailText("3/12", "2027/03/01")}`,
     },
   ];
 

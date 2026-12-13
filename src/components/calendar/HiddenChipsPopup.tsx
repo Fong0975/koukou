@@ -1,12 +1,14 @@
 import type { Chip } from "@/lib/date/calendarDay";
 import { groupChips } from "@/lib/date/chipGroups";
-import { HoverTapPopup, type PopupAlign } from "../ui/HoverTapPopup";
+import { HoverTapPopup, type PopupAlign, type PopupPlacement } from "../ui/HoverTapPopup";
 
 interface HiddenChipsPopupProps {
   /** The chips the day cell has no room to list. */
   chips: Chip[];
   /** Edge the popup lines up with. */
   align: PopupAlign;
+  /** Side of the chip the popup opens on. */
+  placement?: PopupPlacement;
 }
 
 /** Heading colour of each chip kind, matching its chip. */
@@ -22,12 +24,14 @@ const HEADING_CLASSES: Record<Chip["variant"], string> = {
  *
  * @param props.chips - The hidden chips; must not be empty.
  * @param props.align - Edge the popup lines up with.
+ * @param props.placement - Side the popup opens on.
  */
-export function HiddenChipsPopup({ chips, align }: HiddenChipsPopupProps) {
+export function HiddenChipsPopup({ chips, align, placement }: HiddenChipsPopupProps) {
   return (
     <HoverTapPopup
       label={`其餘 ${chips.length} 個項目`}
       align={align}
+      placement={placement}
       triggerClassName="cal-chip cal-chip-more w-full"
       trigger={`+${chips.length}`}
     >

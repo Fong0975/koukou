@@ -44,6 +44,7 @@ describe("useMonthData", () => {
       charges: string[];
       expiries: string[];
       reserves: string[];
+      yearCount: number;
       yearTotal: Record<string, number>;
       yearTwdCents: number | null;
     };
@@ -53,7 +54,7 @@ describe("useMonthData", () => {
       name: "is empty before the month is known",
       items: [phone, domain],
       cursor: null,
-      expected: { charges: [], expiries: [], reserves: [], yearTotal: {}, yearTwdCents: null },
+      expected: { charges: [], expiries: [], reserves: [], yearCount: 0, yearTotal: {}, yearTwdCents: null },
       expectedRateRequest: [undefined, false],
     },
     {
@@ -65,6 +66,7 @@ describe("useMonthData", () => {
         charges: ["2026-10-15 中華電信"],
         expiries: ["2026-10-20 中華電信"],
         reserves: ["網域"],
+        yearCount: 11,
         yearTotal: { TWD: 719000 },
         // Without foreign charges no rates are fetched, so there is no converted total.
         yearTwdCents: null,
@@ -80,6 +82,7 @@ describe("useMonthData", () => {
         charges: ["2026-06-01 雲端空間"],
         expiries: [],
         reserves: [],
+        yearCount: 1,
         yearTotal: { USD: 1000 },
         yearTwdCents: 32000,
       },
@@ -91,7 +94,7 @@ describe("useMonthData", () => {
       items: [{ ...cloud, amortize: true, startDate: "2027-01-01" }],
       cursor: { year: 2026, month: 8 },
       rates,
-      expected: { charges: [], expiries: [], reserves: ["雲端空間"], yearTotal: {}, yearTwdCents: 0 },
+      expected: { charges: [], expiries: [], reserves: ["雲端空間"], yearCount: 0, yearTotal: {}, yearTwdCents: 0 },
       expectedRateRequest: [2026, true],
     },
   ];
@@ -106,6 +109,7 @@ describe("useMonthData", () => {
       expect(data.occurrences.map((o) => `${o.date} ${o.subscription.name}`)).toEqual(tt.expected.charges);
       expect(data.expiries.map((e) => `${e.date} ${e.subscription.name}`)).toEqual(tt.expected.expiries);
       expect(data.reserves.map((r) => r.subscription.name)).toEqual(tt.expected.reserves);
+      expect(data.yearCount).toBe(tt.expected.yearCount);
       expect(data.yearTotal).toEqual(tt.expected.yearTotal);
       expect(data.yearTwdCents).toBe(tt.expected.yearTwdCents);
       expect(data.rates).toBe(tt.rates ?? null);

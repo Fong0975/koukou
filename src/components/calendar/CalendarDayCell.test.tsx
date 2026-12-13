@@ -20,6 +20,8 @@ describe("CalendarDayCell", () => {
     occurrences: Occurrence[];
     expiries?: ContractExpiry[];
     reserveTotal?: string;
+    /** Lines of chips that fit, for a cell with a fixed height. */
+    capacity?: number;
     expectedLabel: string;
     expectedChips: string[];
     /** Class marking each chip's kind, in chip order. */
@@ -53,6 +55,23 @@ describe("CalendarDayCell", () => {
       expectedLabel: "15 日（今天）：A、B、C、D、E",
       expectedChips: ["🎬 ANT$ 390", "🎬 BNT$ 390", "🎬 CNT$ 390", "+2"],
       expectedCount: "5",
+      expectedMore: "+2",
+    },
+    {
+      name: "a tall cell with a fixed height lists more than three chips",
+      occurrences: [charge(1, "A"), charge(2, "B"), charge(3, "C"), charge(4, "D")],
+      capacity: 4,
+      expectedLabel: "15 日：A、B、C、D",
+      expectedChips: ["🎬 ANT$ 390", "🎬 BNT$ 390", "🎬 CNT$ 390", "🎬 DNT$ 390"],
+      expectedCount: "4",
+    },
+    {
+      name: "a short cell keeps one of its lines for +N",
+      occurrences: [charge(1, "A"), charge(2, "B"), charge(3, "C")],
+      capacity: 2,
+      expectedLabel: "15 日：A、B、C",
+      expectedChips: ["🎬 ANT$ 390", "+2"],
+      expectedCount: "3",
       expectedMore: "+2",
     },
     {
@@ -118,6 +137,7 @@ describe("CalendarDayCell", () => {
                 expiries={tt.expiries ?? []}
                 reserveTotal={tt.reserveTotal ?? null}
                 popupAlign="start"
+                capacity={tt.capacity}
               />
             </tr>
           </tbody>

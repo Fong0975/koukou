@@ -17,10 +17,10 @@ interface MoneyListItemProps {
  */
 export function MoneyListItem({ title, subtitle, children }: MoneyListItemProps) {
   return (
-    <li className="flex items-center gap-3 py-3">
+    <li className="flex items-center gap-3 py-3 text-sm">
       <div className="min-w-0 flex-1">
         <p className="break-words">{title}</p>
-        <p className="text-sm break-words text-ink-soft">{subtitle}</p>
+        <p className="text-xs break-words text-ink-soft">{subtitle}</p>
       </div>
       <div className="shrink-0 self-start text-right font-num tabular-nums">{children}</div>
     </li>

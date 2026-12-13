@@ -1,77 +1,81 @@
-import { shiftMonth, type YearMonth } from "@/lib/date/calendarMonth";
-import { ChevronLeftIcon, ChevronRightIcon } from "../ui/Icons";
+"use client";
+
+import { useCallback, useEffect, useRef, useState, type FocusEvent } from "react";
+import { useDismiss } from "@/hooks/useDismiss";
+import type { YearMonth } from "@/lib/date/calendarMonth";
+import { ChevronDownIcon } from "../ui/Icons";
+import { MonthPanel } from "./MonthPanel";
 
 interface MonthPickerProps {
+  /** Id of the heading, for labelling the section that shows the month. */
+  titleId: string;
+  /** The month being shown. */
   value: YearMonth;
-  /** The current month; anchors the year range. */
+  /** The current month in local time. */
   current: YearMonth;
-  onChange: (value: YearMonth) => void;
-}
-
-/** Years offered on each side of the current year. */
-const YEAR_SPAN = 5;
-
-const MONTHS = Array.from({ length: 12 }, (_, index) => index + 1);
-
-/**
- * Lists the selectable years: the current year ± YEAR_SPAN, plus the shown year if it lies outside
- * (reachable by stepping months past the range).
- */
-function yearOptions(currentYear: number, shownYear: number): number[] {
-  const years = Array.from({ length: YEAR_SPAN * 2 + 1 }, (_, index) => currentYear - YEAR_SPAN + index);
-  return years.includes(shownYear) ? years : [...years, shownYear].sort((a, b) => a - b);
+  /** Receives the newly chosen month, or null to return to the current one. */
+  onChange: (value: YearMonth | null) => void;
 }
 
 /**
- * Month navigation for the calendar: previous/next buttons and year and month selects.
+ * Title of the visible month, which opens a panel to choose another one. The panel closes once a month is
+ * chosen, on Escape, on a press outside or when focus moves elsewhere.
  *
- * @param props.value - The month being shown.
- * @param props.current - The current month in local time.
- * @param props.onChange - Receives the newly chosen month.
+ * @returns The heading with its panel.
  */
-export function MonthPicker({ value, current, onChange }: MonthPickerProps) {
+export function MonthPicker({ titleId, value, current, onChange }: MonthPickerProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const selected = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+
+  /** Closes the panel, handing focus back to the title if it was inside. */
+  const close = useCallback(() => {
+    if (ref.current?.contains(document.activeElement)) trigger.current?.focus();
+    setOpen(false);
+  }, []);
+  useDismiss(ref, open, close);
+
+  useEffect(() => {
+    if (open) selected.current?.focus();
+  }, [open]);
+
+  const select = (next: YearMonth | null) => {
+    onChange(next);
+    close();
+  };
+
+  // A null target is ignored: iOS does not focus tapped buttons, so it would close the panel on any tap inside.
+  const closeOnFocusLeave = (event: FocusEvent) => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+  };
+
   return (
-    <div className="ml-auto flex flex-wrap items-center gap-2">
-      <button
-        type="button"
-        className="icon-btn icon-btn-sm"
-        onClick={() => onChange(shiftMonth(value, -1))}
-        aria-label="上個月"
-      >
-        <ChevronLeftIcon />
-      </button>
-      <select
-        className="field field-sm w-auto"
-        aria-label="年份"
-        value={value.year}
-        onChange={(event) => onChange({ ...value, year: Number(event.target.value) })}
-      >
-        {yearOptions(current.year, value.year).map((year) => (
-          <option key={year} value={year}>
-            {year} 年
-          </option>
-        ))}
-      </select>
-      <select
-        className="field field-sm w-auto"
-        aria-label="月份"
-        value={value.month}
-        onChange={(event) => onChange({ ...value, month: Number(event.target.value) })}
-      >
-        {MONTHS.map((month) => (
-          <option key={month} value={month}>
-            {month} 月
-          </option>
-        ))}
-      </select>
-      <button
-        type="button"
-        className="icon-btn icon-btn-sm"
-        onClick={() => onChange(shiftMonth(value, 1))}
-        aria-label="下個月"
-      >
-        <ChevronRightIcon />
-      </button>
+    <div ref={ref} className="relative" onBlur={closeOnFocusLeave}>
+      <h2 id={titleId} className="font-num text-xl font-semibold">
+        <button
+          ref={trigger}
+          type="button"
+          className="touch-target flex min-w-[8em] items-center justify-center gap-1 rounded-full px-3 py-1 whitespace-nowrap tabular-nums hover:bg-white/70 aria-expanded:bg-white/70"
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          onClick={() => setOpen((isOpen) => !isOpen)}
+        >
+          {value.year} 年 {value.month} 月
+          <ChevronDownIcon />
+        </button>
+      </h2>
+      {open && (
+        <div role="dialog" aria-label="選擇月份" className="popup left-1/2 w-61 max-w-none -translate-x-1/2 text-sm">
+          <MonthPanel
+            value={value}
+            current={current}
+            selectedRef={selected}
+            onYearChange={onChange}
+            onSelect={select}
+          />
+        </div>
+      )}
     </div>
   );
 }

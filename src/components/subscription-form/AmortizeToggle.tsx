@@ -18,7 +18,7 @@ export function AmortizeToggle({ checked, onChange }: AmortizeToggleProps) {
   return (
     <CheckboxCard
       label="年繳金額均攤預留"
-      hint="在扣款前 12 個月，每月於本月總結列出應預留的金額"
+      hint="在扣款前 12 個月，每月於首頁的「預扣」列出應預留的金額"
       checked={checked}
       onChange={onChange}
       bordered={false}

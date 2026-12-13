@@ -60,3 +60,21 @@
     --cal-mark-color: var(--color-tide-400);
   }
 }
+
+/* In the side-by-side layout the day cells have a fixed height, so each chip takes a single line. */
+@media (min-width: 80rem) {
+  @layer components {
+    .cal-chip {
+      flex-direction: row;
+      justify-content: space-between;
+      column-gap: 0.375rem;
+      padding-block: 0.125rem;
+      white-space: nowrap;
+    }
+
+    .cal-chip-more {
+      justify-content: center;
+      padding-block: 0.125rem;
+    }
+  }
+}

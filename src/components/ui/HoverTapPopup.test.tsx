@@ -1,11 +1,24 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { HoverTapPopup, type PopupAlign } from "./HoverTapPopup";
+import { HoverTapPopup, type PopupAlign, type PopupPlacement } from "./HoverTapPopup";
 
 const trigger = () => screen.getByRole("button", { name: "詳細" });
 
 describe("HoverTapPopup", () => {
-  const tests: { name: string; align: PopupAlign; click: boolean; expectedClasses: string[] | null }[] = [
+  const tests: {
+    name: string;
+    align: PopupAlign;
+    placement?: PopupPlacement;
+    click: boolean;
+    expectedClasses: string[] | null;
+  }[] = [
+    {
+      name: "opens the popup above the trigger",
+      align: "start",
+      placement: "above",
+      click: true,
+      expectedClasses: ["top-auto", "bottom-full"],
+    },
     { name: "keeps the popup closed until opened", align: "start", click: false, expectedClasses: null },
     { name: "lines the popup up with the start edge", align: "start", click: true, expectedClasses: ["left-0"] },
     {
@@ -20,7 +33,7 @@ describe("HoverTapPopup", () => {
   for (const tt of tests) {
     it(tt.name, () => {
       render(
-        <HoverTapPopup label="詳細" align={tt.align} trigger={<span>NT$ 1,500</span>}>
+        <HoverTapPopup label="詳細" align={tt.align} placement={tt.placement} trigger={<span>NT$ 1,500</span>}>
           <p>popup</p>
         </HoverTapPopup>,
       );

@@ -2,7 +2,7 @@ import type { CurrencyTotals } from "@/lib/billing/money";
 import { formatConvertedTotal } from "@/lib/format/money";
 import { ConvertedTotalPopup } from "./ConvertedTotalPopup";
 import { CurrencyAmounts } from "./CurrencyAmounts";
-import type { PopupAlign } from "../ui/HoverTapPopup";
+import type { PopupAlign, PopupPlacement } from "../ui/HoverTapPopup";
 
 interface ConvertedAmountsProps {
   totals: CurrencyTotals;
@@ -12,6 +12,8 @@ interface ConvertedAmountsProps {
   layout?: "inline" | "popup";
   /** Edge the "popup" layout's popup lines up with. */
   popupAlign?: PopupAlign;
+  /** Side of the trigger the "popup" layout's popup opens on. */
+  popupPlacement?: PopupPlacement;
   /** Extra classes, e.g. alignment or text size. */
   className?: string;
 }
@@ -24,6 +26,7 @@ interface ConvertedAmountsProps {
  * @param props.twdCents - The converted total, or null.
  * @param props.layout - Where the breakdown goes.
  * @param props.popupAlign - Edge the popup lines up with.
+ * @param props.popupPlacement - Side the popup opens on.
  * @param props.className - Extra classes for the wrapper.
  */
 export function ConvertedAmounts({
@@ -31,13 +34,22 @@ export function ConvertedAmounts({
   twdCents,
   layout = "inline",
   popupAlign = "end",
+  popupPlacement,
   className = "items-end",
 }: ConvertedAmountsProps) {
   if (twdCents === null) return <CurrencyAmounts totals={totals} className={className} />;
 
   const { total, breakdown } = formatConvertedTotal(twdCents, totals);
   if (layout === "popup" && breakdown.length > 0) {
-    return <ConvertedTotalPopup total={total} breakdown={breakdown} align={popupAlign} className={className} />;
+    return (
+      <ConvertedTotalPopup
+        total={total}
+        breakdown={breakdown}
+        align={popupAlign}
+        placement={popupPlacement}
+        className={className}
+      />
+    );
   }
 
   // A popup layout with nothing to break down still stacks, matching the per-currency fallback.

@@ -4,69 +4,88 @@ import type { YearMonth } from "@/lib/date/calendarMonth";
 import { MonthPicker } from "./MonthPicker";
 
 const current = { year: 2026, month: 10 };
+const value = { year: 2026, month: 4 };
+
+const title = () => screen.getByRole("button", { name: "2026 年 4 月" });
+const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
 
 describe("MonthPicker", () => {
   const tests: {
     name: string;
-    value: YearMonth;
-    act?: () => void;
-    expectedChange?: YearMonth;
-    expectedYears?: [number, number, number];
+    act: () => void;
+    expectedOpen: boolean;
+    expectedFocus?: () => HTMLElement;
+    /** Undefined when nothing changes; null is the jump back to the current month. */
+    expectedChange?: YearMonth | null;
   }[] = [
     {
-      name: "previous month rolls back over the year",
-      value: { year: 2026, month: 1 },
-      act: () => fireEvent.click(screen.getByRole("button", { name: "上個月" })),
-      expectedChange: { year: 2025, month: 12 },
+      name: "opening focuses the shown month",
+      act: () => {},
+      expectedOpen: true,
+      expectedFocus: () => screen.getByRole("button", { name: "4 月" }),
     },
     {
-      name: "next month rolls over the year",
-      value: { year: 2026, month: 12 },
-      act: () => fireEvent.click(screen.getByRole("button", { name: "下個月" })),
-      expectedChange: { year: 2027, month: 1 },
+      name: "pressing the title again closes the panel",
+      act: () => fireEvent.click(title()),
+      expectedOpen: false,
     },
     {
-      name: "choosing a year keeps the month",
-      value: { year: 2026, month: 4 },
-      act: () => fireEvent.change(screen.getByRole("combobox", { name: "年份" }), { target: { value: "2028" } }),
-      expectedChange: { year: 2028, month: 4 },
-    },
-    {
-      name: "choosing a month keeps the year",
-      value: { year: 2026, month: 4 },
-      act: () => fireEvent.change(screen.getByRole("combobox", { name: "月份" }), { target: { value: "7" } }),
+      name: "choosing a month closes the panel and returns focus",
+      act: () => click("7 月"),
+      expectedOpen: false,
+      expectedFocus: title,
       expectedChange: { year: 2026, month: 7 },
     },
     {
-      name: "offers five years on each side of the current year",
-      value: current,
-      expectedYears: [2021, 2031, 11],
+      name: "jumping back closes the panel",
+      act: () => click("回到本月"),
+      expectedOpen: false,
+      expectedChange: null,
     },
     {
-      name: "adds the shown year when it lies outside the range",
-      value: { year: 2033, month: 1 },
-      expectedYears: [2021, 2033, 12],
+      name: "changing the year keeps the panel open",
+      act: () => click("下一年"),
+      expectedOpen: true,
+      expectedChange: { year: 2027, month: 4 },
+    },
+    {
+      name: "Escape closes the panel and returns focus",
+      act: () => fireEvent.keyDown(document, { key: "Escape" }),
+      expectedOpen: false,
+      expectedFocus: title,
+    },
+    {
+      name: "a press outside closes the panel",
+      act: () => fireEvent.pointerDown(document.body),
+      expectedOpen: false,
+    },
+    {
+      name: "moving focus elsewhere closes the panel",
+      act: () => fireEvent.focusOut(title(), { relatedTarget: document.body }),
+      expectedOpen: false,
+    },
+    {
+      name: "losing focus to nothing keeps the panel open",
+      act: () => fireEvent.focusOut(title(), { relatedTarget: null }),
+      expectedOpen: true,
     },
   ];
 
   for (const tt of tests) {
     it(tt.name, () => {
       const onChange = vi.fn();
-      render(<MonthPicker value={tt.value} current={current} onChange={onChange} />);
+      render(<MonthPicker titleId="t" value={value} current={current} onChange={onChange} />);
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
-      tt.act?.();
+      fireEvent.click(title());
+      tt.act();
 
-      if (tt.expectedChange) expect(onChange).toHaveBeenCalledWith(tt.expectedChange);
+      if (tt.expectedOpen) expect(screen.getByRole("dialog", { name: "選擇月份" })).toBeInTheDocument();
+      else expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(title()).toHaveAttribute("aria-expanded", String(tt.expectedOpen));
+      if (tt.expectedFocus) expect(tt.expectedFocus()).toHaveFocus();
+      if (tt.expectedChange !== undefined) expect(onChange).toHaveBeenCalledWith(tt.expectedChange);
       else expect(onChange).not.toHaveBeenCalled();
-      expect(screen.getByRole("combobox", { name: "年份" })).toHaveValue(String(tt.value.year));
-      expect(screen.getByRole("combobox", { name: "月份" })).toHaveValue(String(tt.value.month));
-      if (tt.expectedYears) {
-        const [first, last, count] = tt.expectedYears;
-        const years = screen
-          .getAllByRole("option", { name: /年$/ })
-          .map((option) => Number(option.getAttribute("value")));
-        expect([years[0], years.at(-1), years.length]).toEqual([first, last, count]);
-      }
     });
   }
 });

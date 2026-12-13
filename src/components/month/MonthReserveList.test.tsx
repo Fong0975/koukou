@@ -1,7 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { Reserve } from "@/lib/billing/amortization";
-import { expandCard } from "@/test/collapsibleCard";
 import { makeSubscription } from "@/test/fixtures";
 import { reserveDetailText } from "@/test/reserveDetail";
 import type { ExchangeRateDto } from "@/types/dto";
@@ -44,14 +43,14 @@ describe("MonthReserveList", () => {
     expectedSubtotal?: string;
     expectedPopup?: boolean;
   }[] = [
-    { name: "renders nothing without reserves", reserves: [], expectedRows: null },
+    { name: "says so without reserves", reserves: [], expectedRows: null },
     {
       name: "without rates the subtotal stays per currency",
       reserves: mixedReserves,
       expectedRows: [
-        `網域${reserveDetailText(2026, "3/12", "NT$ 83.3")}NT$ 84`,
-        `網域${reserveDetailText(2026, "3/12", "NT$ 100")}NT$ 100`,
-        `雲端空間${reserveDetailText(2027, "12/12", "US$ 8.3")}US$ 9`,
+        `🎬 網域NT$ 84${reserveDetailText("3/12", "2026/10/11")}`,
+        `🎬 網域NT$ 100${reserveDetailText("3/12", "2026/10/11")}`,
+        `🎬 雲端空間US$ 9${reserveDetailText("12/12", "2027/03/01")}`,
       ],
       expectedSubtotal: "NT$ 184US$ 9.00",
       expectedPopup: false,
@@ -62,9 +61,9 @@ describe("MonthReserveList", () => {
       reserves: mixedReserves,
       rates,
       expectedRows: [
-        `網域${reserveDetailText(2026, "3/12", "NT$ 83.3")}NT$ 84`,
-        `網域${reserveDetailText(2026, "3/12", "NT$ 100")}NT$ 100`,
-        `雲端空間${reserveDetailText(2027, "12/12", "US$ 8.3")}US$ 9≈ NT$ 284`,
+        `🎬 網域NT$ 84${reserveDetailText("3/12", "2026/10/11")}`,
+        `🎬 網域NT$ 100${reserveDetailText("3/12", "2026/10/11")}`,
+        `🎬 雲端空間US$ 9${reserveDetailText("12/12", "2027/03/01")}≈ NT$ 284`,
       ],
       expectedSubtotal: "NT$ 468",
       expectedPopup: true,
@@ -74,8 +73,8 @@ describe("MonthReserveList", () => {
       reserves: twdReserves,
       rates,
       expectedRows: [
-        `網域${reserveDetailText(2026, "3/12", "NT$ 83.3")}NT$ 84`,
-        `網域${reserveDetailText(2026, "3/12", "NT$ 100")}NT$ 100`,
+        `🎬 網域NT$ 84${reserveDetailText("3/12", "2026/10/11")}`,
+        `🎬 網域NT$ 100${reserveDetailText("3/12", "2026/10/11")}`,
       ],
       expectedSubtotal: "NT$ 184",
       expectedPopup: false,
@@ -87,11 +86,10 @@ describe("MonthReserveList", () => {
       render(<MonthReserveList reserves={tt.reserves} rates={tt.rates ?? null} />);
 
       if (tt.expectedRows === null) {
-        expect(screen.queryByRole("heading", { name: "本月預扣" })).not.toBeInTheDocument();
+        expect(screen.getByText("這個月沒有需要預扣的項目。")).toBeVisible();
+        expect(screen.queryByRole("list")).not.toBeInTheDocument();
         return;
       }
-      expect(screen.getByRole("region", { name: "本月預扣" })).toBeInTheDocument();
-      expandCard("本月預扣");
       const list = screen.getByRole("list", { name: "本月預扣" });
       expect(
         within(list)

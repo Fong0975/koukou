@@ -9,10 +9,8 @@ import { reserveTotalText } from "@/lib/billing/reserveTotal";
 import type { SubscriptionDto } from "@/types/dto";
 import { BillingCalendar } from "./BillingCalendar";
 import { LoadErrorNotice } from "../ui/LoadErrorNotice";
-import { MonthChargeList } from "../month/MonthChargeList";
-import { MonthExpiryList } from "../month/MonthExpiryList";
-import { MonthReserveList } from "../month/MonthReserveList";
-import { MonthSummary } from "../month/MonthSummary";
+import { MonthDetails } from "../month/MonthDetails";
+import { MonthOverview } from "../month/MonthOverview";
 import { MonthToolbar } from "./MonthToolbar";
 
 interface CalendarSectionProps {
@@ -28,10 +26,9 @@ interface CalendarSectionProps {
 }
 
 /**
- * Home screen calendar: month navigation and the month's charges and contract expiries on a calendar, with
- * the expiring contracts and amortized reserves on the left below it and the charge list and totals on the
- * right (stacked in that order on narrow screens), plus loading and error states. Memoized, since the home
- * screen re-renders whenever one of its dialogs opens or closes.
+ * Home screen calendar: month navigation, the month's key figures, its charges and contract expiries on a
+ * calendar and a tabbed panel of details beside it (below it on narrower screens), plus loading and error
+ * states. Memoized, since the home screen re-renders whenever one of its dialogs opens or closes.
  */
 export const CalendarSection = memo(function CalendarSection({
   items,
@@ -42,7 +39,7 @@ export const CalendarSection = memo(function CalendarSection({
 }: CalendarSectionProps) {
   const { today, cursor, setCursor } = useMonthCursor();
   const titleId = useId();
-  const { occurrences, reserves, expiries, yearTotal, yearTwdCents, rates } = useMonthData(items, cursor);
+  const { occurrences, reserves, expiries, yearCount, yearTotal, yearTwdCents, rates } = useMonthData(items, cursor);
   const reserveTotal = useMemo(() => reserveTotalText(reserves, rates), [reserves, rates]);
 
   if (status === "error") return <LoadErrorNotice message={loadError} onRetry={onRetry} />;
@@ -54,33 +51,37 @@ export const CalendarSection = memo(function CalendarSection({
   const toolbar = <MonthToolbar titleId={titleId} cursor={cursor} today={today} onChange={setCursor} />;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4 xl:h-full xl:gap-2">
       {toolbarSlot ? createPortal(toolbar, toolbarSlot) : toolbar}
-      {/* Raised so a day's charge popup near the bottom overlaps the cards below instead of hiding behind them. */}
-      <section aria-labelledby={titleId} className="card relative z-10 p-3 sm:p-6">
-        <BillingCalendar
-          month={cursor}
-          today={today}
-          occurrences={occurrences}
-          expiries={expiries}
-          reserveTotal={reserveTotal}
-        />
-      </section>
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <div className="flex flex-col gap-6">
-          <MonthExpiryList expiries={expiries} />
-          <MonthReserveList reserves={reserves} rates={rates} />
-        </div>
-        <div className="flex flex-col gap-6">
-          <MonthChargeList occurrences={occurrences} rates={rates} />
-          <MonthSummary
+      <MonthOverview
+        occurrences={occurrences}
+        reserves={reserves}
+        expiryCount={expiries.length}
+        year={cursor.year}
+        yearCount={yearCount}
+        yearTotal={yearTotal}
+        yearTwdCents={yearTwdCents}
+        rates={rates}
+      />
+      <div className="flex flex-col gap-4 xl:grid xl:min-h-[30rem] xl:flex-1 xl:grid-cols-[minmax(0,1fr)_21.25rem] xl:grid-rows-[minmax(0,1fr)] 2xl:grid-cols-[minmax(0,1fr)_25rem]">
+        {/* Raised so a day's charge popup overlaps the panel after it instead of hiding behind it. */}
+        <section aria-labelledby={titleId} className="card stitched z-10 p-3 sm:p-4 xl:min-h-0 xl:py-3">
+          <BillingCalendar
+            month={cursor}
+            today={today}
             occurrences={occurrences}
-            year={cursor.year}
-            yearTotal={yearTotal}
-            yearTwdCents={yearTwdCents}
-            rates={rates}
+            expiries={expiries}
+            reserveTotal={reserveTotal}
           />
-        </div>
+        </section>
+        <MonthDetails
+          year={cursor.year}
+          month={cursor.month}
+          occurrences={occurrences}
+          reserves={reserves}
+          expiries={expiries}
+          rates={rates}
+        />
       </div>
     </div>
   );
