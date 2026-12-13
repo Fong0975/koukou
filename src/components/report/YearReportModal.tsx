@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useToday } from "@/hooks/useToday";
 import { useYearReport } from "@/hooks/useYearReport";
 import type { SubscriptionDto } from "@/types/dto";
 import { Modal } from "../ui/Modal";
-import { DistributionChart } from "./DistributionChart";
+import { DistributionList } from "./DistributionList";
 import { MonthlyBarChart } from "./MonthlyBarChart";
 import { ReportHighlights } from "./ReportHighlights";
 import { ReportSection } from "./ReportSection";
@@ -29,6 +30,8 @@ interface YearReportModalProps {
 export function YearReportModal({ items, initialYear, onClose }: YearReportModalProps) {
   const [year, setYear] = useState(initialYear);
   const { highlights, months, byCategory, byPaymentMethod, ranking } = useYearReport(items, year);
+  const today = useToday();
+  const currentMonth = today?.year === year ? today.month : null;
 
   return (
     <Modal
@@ -43,11 +46,15 @@ export function YearReportModal({ items, initialYear, onClose }: YearReportModal
         <div className="flex flex-col gap-4">
           <ReportHighlights highlights={highlights} />
           <ReportSection title="每月扣款">
-            <MonthlyBarChart months={months} averageTwdCents={highlights.monthlyAverageTwdCents} />
+            <MonthlyBarChart
+              months={months}
+              averageTwdCents={highlights.monthlyAverageTwdCents}
+              highlightMonth={currentMonth}
+            />
           </ReportSection>
-          <div className="grid gap-4 md:grid-cols-2">
-            <DistributionChart title="依類型" groups={byCategory} />
-            <DistributionChart title="依扣款方式" groups={byPaymentMethod} />
+          <div className="grid items-start gap-4 md:grid-cols-2">
+            <DistributionList title="依類型" groups={byCategory} />
+            <DistributionList title="依扣款方式" groups={byPaymentMethod} />
           </div>
           <ReportSection title="項目排行">
             <SubscriptionRanking ranking={ranking} />

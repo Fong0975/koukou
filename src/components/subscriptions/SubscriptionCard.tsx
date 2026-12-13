@@ -39,14 +39,14 @@ export function SubscriptionCard({
 
   return (
     <article
-      className={`glass stitched flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:gap-5 ${
+      className={`card stitched flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:gap-5 ${
         status ? "bg-ink-soft/10" : ""
       }`}
       aria-labelledby={`sub-${item.id}-name`}
     >
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <h4 id={`sub-${item.id}-name`} className="min-w-0 text-lg leading-snug break-words">
+          <h4 id={`sub-${item.id}-name`} className="min-w-0 leading-snug break-words">
             {item.name}
           </h4>
           {remindersActive && <ReminderBadge reminders={item.reminders} />}

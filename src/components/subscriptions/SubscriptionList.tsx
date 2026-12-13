@@ -9,7 +9,7 @@ import { EmptyState } from "../ui/EmptyState";
 import { LoadErrorNotice } from "../ui/LoadErrorNotice";
 import { SubscriptionCard } from "./SubscriptionCard";
 
-const HEADING_CLASS = "mb-2 flex items-center gap-2 px-1";
+const HEADING_CLASS = "mb-2 flex items-center gap-2 px-1 font-semibold";
 
 export interface SubscriptionListProps {
   items: SubscriptionDto[];
@@ -45,7 +45,7 @@ export function SubscriptionList({
     return (
       <div className="flex flex-col gap-3" aria-busy="true" aria-label="讀取中">
         {[0, 1, 2].map((slot) => (
-          <div key={slot} className="glass h-28 animate-pulse" />
+          <div key={slot} className="card h-28 animate-pulse" />
         ))}
       </div>
     );

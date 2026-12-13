@@ -1,6 +1,6 @@
 @layer components {
   /* Flat panel used by cards, header and dialogs. */
-  .glass {
+  .card {
     border-radius: var(--radius-card);
     border: 1px solid var(--color-line);
     background: var(--color-surface);

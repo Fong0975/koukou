@@ -52,7 +52,7 @@ export function Modal({ title, onClose, children, actions, widthClass = "max-w-l
       className={`m-auto max-h-none w-[calc(100%-2rem)] ${widthClass} overflow-visible bg-transparent p-0 text-ink`}
     >
       <div
-        className={`dialog-panel glass flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden ${tinted ? "bg-page" : ""}`}
+        className={`dialog-panel card flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden ${tinted ? "bg-page" : ""}`}
       >
         <div className="flex shrink-0 items-center justify-between gap-4 px-6 pt-6 pb-5 sm:px-7 sm:pt-7">
           <h2 id={titleId} className="text-xl font-semibold">

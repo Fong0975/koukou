@@ -11,7 +11,7 @@ const months = (twdCents: Record<number, number | null>): MonthTotal[] =>
   });
 
 describe("MonthlyBarChart", () => {
-  const tests: { name: string; months: MonthTotal[]; expected: string[] | null }[] = [
+  const tests: { name: string; months: MonthTotal[]; highlightMonth?: number; expected: string[] | null }[] = [
     {
       name: "lists every month's TWD total for screen readers",
       months: months({ 1: 39000, 5: 99950 }),
@@ -31,6 +31,14 @@ describe("MonthlyBarChart", () => {
       ],
     },
     {
+      name: "marks the highlighted month",
+      months: months({ 2: 39000 }),
+      highlightMonth: 2,
+      expected: Array.from({ length: 12 }, (_, index) =>
+        index === 1 ? "2 月 NT$ 390（本月）" : `${index + 1} 月 NT$ 0`,
+      ),
+    },
+    {
       name: "waits for the rates while a month cannot be converted",
       months: months({ 1: 39000, 3: null }),
       expected: null,
@@ -39,7 +47,7 @@ describe("MonthlyBarChart", () => {
 
   for (const tt of tests) {
     it(tt.name, () => {
-      render(<MonthlyBarChart months={tt.months} averageTwdCents={11579} />);
+      render(<MonthlyBarChart months={tt.months} averageTwdCents={11579} highlightMonth={tt.highlightMonth} />);
 
       if (tt.expected === null) {
         expect(screen.getByText(/匯率載入中/)).toBeInTheDocument();

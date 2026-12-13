@@ -11,7 +11,7 @@ export function ReportSection({ title, children }: { title: string; children: Re
 
   return (
     <section aria-labelledby={titleId} className="report-panel p-4 sm:p-5">
-      <h3 id={titleId} className="mb-3 text-base">
+      <h3 id={titleId} className="mb-3 text-base font-semibold">
         {title}
       </h3>
       {children}

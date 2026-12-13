@@ -108,7 +108,7 @@ describe("CalendarSection", () => {
         expect(screen.getByText("本月總計").nextElementSibling?.textContent).toBe("NT$ 320");
         expect(screen.getByText("2026 年度總計").nextElementSibling?.textContent).toBe("NT$ 4,230");
         expect(screen.getByText("扣款小計").nextElementSibling?.textContent).toBe("NT$ 320");
-        expandCard("共 1 次扣款，來自 1 個項目");
+        expandCard("本月總結");
         // The month's only foreign charge makes the charge list subtotal, the headline, its category and its
         // payment method all NT$ 320.
         for (const [total, count] of [

@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { formatChartTwd, toChartValue } from "./chartTheme";
+import { barOpacity, formatChartTwd, toChartValue } from "./chartTheme";
 
 describe("formatChartTwd", () => {
   const tests = [
@@ -12,6 +12,20 @@ describe("formatChartTwd", () => {
   for (const tt of tests) {
     it(tt.name, () => {
       expect(formatChartTwd(tt.value)).toBe(tt.expected);
+    });
+  }
+});
+
+describe("barOpacity", () => {
+  const tests = [
+    { name: "the highlighted month is solid", month: 12, highlight: 12, expected: 1 },
+    { name: "other months recede", month: 3, highlight: 12, expected: 0.45 },
+    { name: "without a highlight every month is solid", month: 3, highlight: null, expected: 1 },
+  ];
+
+  for (const tt of tests) {
+    it(tt.name, () => {
+      expect(barOpacity(tt.month, tt.highlight)).toBe(tt.expected);
     });
   }
 });

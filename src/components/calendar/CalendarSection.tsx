@@ -48,7 +48,7 @@ export const CalendarSection = memo(function CalendarSection({
   if (status === "error") return <LoadErrorNotice message={loadError} onRetry={onRetry} />;
 
   if (!today || !cursor || (status === "loading" && items.length === 0)) {
-    return <div className="glass h-[28rem] animate-pulse" aria-busy="true" aria-label="讀取中" />;
+    return <div className="card h-[28rem] animate-pulse" aria-busy="true" aria-label="讀取中" />;
   }
 
   const toolbar = <MonthToolbar titleId={titleId} cursor={cursor} today={today} onChange={setCursor} />;
@@ -57,7 +57,7 @@ export const CalendarSection = memo(function CalendarSection({
     <div className="flex flex-col gap-6">
       {toolbarSlot ? createPortal(toolbar, toolbarSlot) : toolbar}
       {/* Raised so a day's charge popup near the bottom overlaps the cards below instead of hiding behind them. */}
-      <section aria-labelledby={titleId} className="glass relative z-10 p-3 sm:p-6">
+      <section aria-labelledby={titleId} className="card relative z-10 p-3 sm:p-6">
         <BillingCalendar
           month={cursor}
           today={today}

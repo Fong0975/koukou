@@ -11,7 +11,7 @@ interface LoadErrorNoticeProps {
  */
 export function LoadErrorNotice({ message, onRetry }: LoadErrorNoticeProps) {
   return (
-    <div role="alert" className="glass mx-auto max-w-md p-8 text-center">
+    <div role="alert" className="card mx-auto max-w-md p-8 text-center">
       <h2 className="text-lg">讀不到扣款資料</h2>
       <p className="mt-2 text-ink-soft">{message}</p>
       <button type="button" className="btn btn-ghost mt-5" onClick={onRetry}>

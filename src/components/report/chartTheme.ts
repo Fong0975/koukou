@@ -15,6 +15,17 @@ export const TOOLTIP_STYLE: CSSProperties = {
 };
 
 /**
+ * Opacity of a month's bar: the highlighted month is solid and the others recede; without a highlight, every bar
+ * is solid.
+ *
+ * @param month - The bar's month.
+ * @param highlightMonth - The month to single out, or null.
+ */
+export function barOpacity(month: number, highlightMonth: number | null): number {
+  return highlightMonth === null || month === highlightMonth ? 1 : 0.45;
+}
+
+/**
  * Formats a charted value, which is in whole TWD dollars, for a tooltip.
  *
  * @param value - The value recharts hands the tooltip.

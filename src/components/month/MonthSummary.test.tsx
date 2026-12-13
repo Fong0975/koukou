@@ -87,13 +87,12 @@ describe("MonthSummary", () => {
       const breakdowns = ["依類型", "依扣款方式", "信用卡"];
       for (const name of breakdowns) expect(screen.queryByRole("heading", { name })).not.toBeInTheDocument();
 
-      // The count line, not the title, toggles the breakdowns.
-      expect(screen.queryByRole("button", { name: "本月總結" })).not.toBeInTheDocument();
+      // The title toggles the breakdowns, like the other cards.
       if (tt.expectedGroups) {
-        expandCard(tt.expectedTexts[0]);
+        expandCard("本月總結");
         for (const name of breakdowns) expect(screen.getByRole("heading", { name })).toBeInTheDocument();
       } else {
-        expect(screen.queryByRole("button", { name: tt.expectedTexts[0] })).not.toBeInTheDocument();
+        expect(screen.queryByRole("button", { name: "本月總結" })).not.toBeInTheDocument();
       }
       expect(screen.queryAllByRole("button", { name: /查看換算前金額$/ })).toHaveLength(tt.expectedPopups);
     });

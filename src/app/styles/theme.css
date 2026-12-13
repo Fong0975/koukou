@@ -35,19 +35,3 @@
     "Noto Sans CJK TC", sans-serif;
   --font-num: var(--font-sans);
 }
-
-/*
- * Categorical chart hues, assigned in this fixed order and never cycled. The order keeps neighbouring slices
- * apart for color-vision deficiencies; the lighter hues fall below 3:1 on the panel, so charts always pair them
- * with a labelled legend.
- */
-:root {
-  --chart-1: #2a78d6;
-  --chart-2: #eb6834;
-  --chart-3: #1baf7a;
-  --chart-4: #eda100;
-  --chart-5: #e87ba4;
-  --chart-6: #3f8540;
-  --chart-7: #6250d6;
-  --chart-8: #e34948;
-}

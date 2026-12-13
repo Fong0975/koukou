@@ -8,7 +8,7 @@ import { PlusIcon } from "./Icons";
  */
 export function EmptyState({ onAdd }: { onAdd: () => void }) {
   return (
-    <div className="glass stitched mx-auto flex max-w-md flex-col items-center gap-4 px-8 py-12 text-center">
+    <div className="card stitched mx-auto flex max-w-md flex-col items-center gap-4 px-8 py-12 text-center">
       <Image src="/logo192.png" alt="" width={88} height={88} />
       <h2 className="text-xl">還沒有任何定期扣款</h2>
       <p className="text-ink-soft">把每個月會自動扣的帳單記下來，什麼時候扣、從哪張卡扣，一眼就看得到。</p>

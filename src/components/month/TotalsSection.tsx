@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export function TotalsSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h3 className="mb-2 text-sm text-ink-soft">{title}</h3>
+      <h3 className="mb-2 text-sm font-semibold">{title}</h3>
       {children}
     </div>
   );
