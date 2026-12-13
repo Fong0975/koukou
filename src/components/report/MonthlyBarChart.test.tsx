@@ -11,7 +11,14 @@ const months = (twdCents: Record<number, number | null>): MonthTotal[] =>
   });
 
 describe("MonthlyBarChart", () => {
-  const tests: { name: string; months: MonthTotal[]; highlightMonth?: number; expected: string[] | null }[] = [
+  const tests: {
+    name: string;
+    months: MonthTotal[];
+    highlightMonth?: number;
+    /** The monthly average in TWD cents; defaults to NT$ 115.79. */
+    average?: number;
+    expected: string[] | null;
+  }[] = [
     {
       name: "lists every month's TWD total for screen readers",
       months: months({ 1: 39000, 5: 99950 }),
@@ -39,6 +46,12 @@ describe("MonthlyBarChart", () => {
       ),
     },
     {
+      name: "names no average line without an average",
+      months: months({}),
+      average: 0,
+      expected: Array.from({ length: 12 }, (_, index) => `${index + 1} 月 NT$ 0`),
+    },
+    {
       name: "waits for the rates while a month cannot be converted",
       months: months({ 1: 39000, 3: null }),
       expected: null,
@@ -47,7 +60,10 @@ describe("MonthlyBarChart", () => {
 
   for (const tt of tests) {
     it(tt.name, () => {
-      render(<MonthlyBarChart months={tt.months} averageTwdCents={11579} highlightMonth={tt.highlightMonth} />);
+      const average = tt.average ?? 11579;
+      render(<MonthlyBarChart months={tt.months} averageTwdCents={average} highlightMonth={tt.highlightMonth} />);
+
+      expect(screen.queryByText("每月平均") !== null).toBe(tt.expected !== null && average > 0);
 
       if (tt.expected === null) {
         expect(screen.getByText(/匯率載入中/)).toBeInTheDocument();
