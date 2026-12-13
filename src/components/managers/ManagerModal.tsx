@@ -44,7 +44,6 @@ export function ManagerModal({
       <GuardedModal
         title={title}
         onClose={onClose}
-        titleClassName="font-semibold"
         actions={
           !adding && (
             <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>

@@ -1,0 +1,73 @@
+@layer components {
+  /* Frosted panel used by cards, header and dialogs. */
+  .glass {
+    border-radius: var(--radius-card);
+    background: rgb(255 255 255 / 0.52);
+    border: 1px solid rgb(255 255 255 / 0.78);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      0 18px 40px -22px rgb(42 90 44 / 0.35);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  /*
+   * The backdrop filter makes each card its own stacking context, trapping an open popup's z-index inside it,
+   * so the card holding one is raised to let the popup overlap the cards after it.
+   */
+  .glass:has(.popup) {
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Lighter panel nested in a dialog, e.g. a section or a figure tile of the annual report. */
+  .report-panel {
+    border: 1px solid rgb(255 255 255 / 0.8);
+    border-radius: var(--radius-row);
+    background: rgb(255 255 255 / 0.55);
+  }
+
+  /* Dashed inner seam, echoing the sewing button ("扣") in the logo. */
+  .stitched {
+    position: relative;
+  }
+
+  .stitched::before {
+    content: "";
+    position: absolute;
+    inset: 0.5rem;
+    border: 1.5px dashed var(--color-line-strong);
+    border-radius: calc(var(--radius-card) - 0.5rem);
+    pointer-events: none;
+  }
+
+  /* Floating panel opened from a trigger, e.g. a calendar day's charges or an amount's breakdown. */
+  .popup {
+    position: absolute;
+    top: 100%;
+    z-index: 20;
+    margin-top: 0.25rem;
+    width: max-content;
+    max-width: 11rem;
+    padding: 0.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-row);
+    background: rgb(255 255 255 / 0.95);
+    box-shadow: var(--shadow-popup);
+    color: var(--color-ink);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 400;
+    text-align: left;
+  }
+
+  /* Dashed panel holding a form opened in place, e.g. a quick-add or the resubscribe form. */
+  .inline-panel {
+    @apply rounded-row border border-dashed border-line-strong bg-leaf-50/70 p-3;
+  }
+
+  /* Rows of a card's list, separated by thin lines. */
+  .divided-list {
+    @apply flex flex-col divide-y divide-line;
+  }
+}

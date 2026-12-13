@@ -7,10 +7,6 @@ import type { SubscriptionStatus } from "@/lib/billing/subscriptionStatus";
  * @param props.status - The subscription's status.
  */
 export function SubscriptionStatusBadge({ status }: { status: SubscriptionStatus }) {
-  const tone = status.kind === "paused" ? "bg-coin-100/90 text-coin-600" : "bg-berry/10 text-berry";
-  return (
-    <span className={`inline-flex shrink-0 rounded-full px-2.5 py-0.5 text-sm ${tone}`}>
-      {formatSubscriptionStatus(status)}
-    </span>
-  );
+  const tone = status.kind === "paused" ? "badge-coin" : "badge-berry";
+  return <span className={`badge shrink-0 ${tone}`}>{formatSubscriptionStatus(status)}</span>;
 }

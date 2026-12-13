@@ -39,9 +39,9 @@ export function Header({
   toolbarSlotRef,
 }: HeaderProps) {
   return (
-    <header className="glass relative z-20 shrink-0 rounded-[1.75rem]">
+    <header className="glass relative z-20 shrink-0">
       <div className="flex items-center justify-between gap-3 py-2 pr-2 pl-3">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <Image src="/logo192.png" alt="" width={40} height={40} priority className="cycle-turn" />
           {/* One baseline row so the subtitle and the version badge sit on the same text line. */}
           <div className="flex items-baseline gap-2">
@@ -49,10 +49,7 @@ export function Header({
               <span className="font-num text-2xl font-bold tracking-tight text-leaf-800">KouKou</span>
               <span className="hidden text-sm text-ink-soft sm:inline">扣扣帳本</span>
             </h1>
-            <span
-              className="rounded-full bg-leaf-100/80 px-2 py-0.5 font-num text-xs text-leaf-800"
-              aria-label={`版本 ${versionLabel}`}
-            >
+            <span className="badge badge-leaf px-2 font-num text-xs" aria-label={`版本 ${versionLabel}`}>
               {versionLabel}
             </span>
           </div>
@@ -72,7 +69,7 @@ export function Header({
           {/* Icon only on narrow screens; the label stays as the accessible name. */}
           <button
             type="button"
-            className="btn btn-primary w-10 px-0 sm:w-auto sm:px-4.5"
+            className="btn btn-primary w-10 px-0 sm:w-auto sm:px-4"
             onClick={onOpenList}
             aria-label="所有扣款"
           >

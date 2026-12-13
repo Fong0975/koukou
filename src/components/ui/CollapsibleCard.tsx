@@ -50,7 +50,7 @@ export function CollapsibleCard({ title, header, toggle, footer, collapsible = t
   );
 
   return (
-    <section aria-labelledby={titleId} className="glass flex flex-col gap-3 rounded-[1.75rem] p-5 sm:p-6">
+    <section aria-labelledby={titleId} className="glass flex flex-col gap-3 p-5 sm:p-6">
       <div>
         <h2 id={titleId} className="text-xl">
           {collapsible && !toggle ? toggleButton(title) : title}

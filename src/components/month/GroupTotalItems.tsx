@@ -22,7 +22,7 @@ interface GroupTotalItemsProps {
  */
 export function GroupTotalItems({ label, groups, rates }: GroupTotalItemsProps) {
   return (
-    <ul aria-label={label} className="flex flex-col gap-1.5">
+    <ul aria-label={label} className="flex flex-col gap-2">
       {groups.map((group) => (
         <li key={group.key} className="flex items-start justify-between gap-3 text-sm">
           <span className="min-w-0 break-words">

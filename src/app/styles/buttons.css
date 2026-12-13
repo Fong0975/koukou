@@ -1,0 +1,108 @@
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color 150ms,
+      transform 150ms;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--color-leaf-600);
+    color: #fff;
+    box-shadow: 0 6px 16px -8px rgb(42 90 44 / 0.7);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-leaf-800);
+  }
+
+  .btn-ghost {
+    background: rgb(255 255 255 / 0.6);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line-strong);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background: rgb(255 255 255 / 0.9);
+  }
+
+  /* Tinted secondary action, so it reads as a button on white panels without competing with the primary one. */
+  .btn-soft {
+    background: var(--color-leaf-100);
+    color: var(--color-leaf-800);
+    border: 1px solid var(--color-line-strong);
+  }
+
+  .btn-soft:hover:not(:disabled) {
+    background: var(--color-leaf-300);
+  }
+
+  .btn-soft:disabled {
+    background: rgb(0 0 0 / 0.06);
+    color: var(--color-ink-soft);
+    border-color: transparent;
+  }
+
+  /* Compact variants for controls that sit beside a heading rather than being the main action. */
+  .btn-sm {
+    min-height: 2rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .btn-danger {
+    background: var(--color-berry);
+    color: #fff;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: var(--color-berry-dark);
+  }
+
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    color: var(--color-ink-soft);
+  }
+
+  .icon-btn:hover:not(:disabled) {
+    background: rgb(255 255 255 / 0.85);
+    color: var(--color-ink);
+  }
+
+  .icon-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .icon-btn-sm {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .icon-btn-sm svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}

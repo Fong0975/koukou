@@ -6,10 +6,10 @@ export const AXIS_TICK = { fontSize: 12, fill: "var(--color-ink-soft)" };
 
 /** Hover tooltips, styled like the app's `.popup`. */
 export const TOOLTIP_STYLE: CSSProperties = {
-  border: "1px solid rgb(78 154 74 / 0.2)",
-  borderRadius: "0.75rem",
+  border: "1px solid var(--color-line)",
+  borderRadius: "var(--radius-row)",
   background: "rgb(255 255 255 / 0.95)",
-  boxShadow: "0 12px 28px -14px rgb(42 90 44 / 0.45)",
+  boxShadow: "var(--shadow-popup)",
   color: "var(--color-ink)",
   fontSize: "0.75rem",
 };

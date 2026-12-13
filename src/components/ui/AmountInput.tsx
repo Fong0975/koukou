@@ -30,7 +30,7 @@ export function AmountInput({
 }: AmountInputProps) {
   return (
     <div className={`relative ${className}`}>
-      <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 font-num text-sm text-ink-soft">
+      <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-num text-sm text-ink-soft">
         {CURRENCY_PREFIX[currency]}
       </span>
       <input

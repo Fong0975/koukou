@@ -87,7 +87,7 @@ export function DayEventSummary({ day, occurrences, expiries, reserveTotal, alig
       label={triggerLabel(day, occurrences.length, expiries.length, reserveTotal !== null)}
       align={align}
       className="mt-1 sm:hidden"
-      triggerClassName="flex w-full flex-col items-center gap-0.5 rounded-md py-0.5 font-num"
+      triggerClassName="touch-target flex w-full flex-col items-center gap-0.5 rounded-control py-0.5 font-num"
       trigger={
         <>
           {expiries.length > 0 && <CountMarker variant="expiry" count={expiries.length} />}

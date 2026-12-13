@@ -1,0 +1,22 @@
+@layer components {
+  /* Gives a small control a taller hit area on touch screens without changing how it looks. */
+  @media (pointer: coarse) {
+    .icon-btn,
+    .btn-sm,
+    .touch-target {
+      position: relative;
+    }
+    /* Only the height grows, so controls standing side by side do not take each other's taps. */
+    .icon-btn::after,
+    .btn-sm::after,
+    .touch-target::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: max(100%, 2.75rem);
+      translate: 0 -50%;
+    }
+  }
+}

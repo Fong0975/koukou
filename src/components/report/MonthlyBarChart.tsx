@@ -15,7 +15,7 @@ interface MonthlyBarChartProps {
 
 // Chart props kept at module level so a re-render passes recharts the same objects and functions.
 const MARGIN = { top: 16, right: 8, bottom: 0, left: 0 };
-const CURSOR = { fill: "rgb(78 154 74 / 0.08)" };
+const CURSOR = { fill: "var(--color-leaf-500)", fillOpacity: 0.08 };
 const BAR_RADIUS: [number, number, number, number] = [4, 4, 0, 0];
 const AVERAGE_LABEL = { value: "平均", position: "insideTopRight", ...AXIS_TICK } as const;
 const formatTick = (value: number) => value.toLocaleString("en-US");
@@ -40,7 +40,7 @@ export function MonthlyBarChart({ months, averageTwdCents }: MonthlyBarChartProp
       <div aria-hidden="true" className="h-56">
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 640, height: 224 }}>
           <BarChart data={data} margin={MARGIN}>
-            <CartesianGrid vertical={false} stroke="rgb(78 154 74 / 0.15)" />
+            <CartesianGrid vertical={false} stroke="var(--color-line)" />
             <XAxis dataKey="label" interval={0} tickLine={false} axisLine={false} tick={AXIS_TICK} />
             <YAxis width={56} tickLine={false} axisLine={false} tick={AXIS_TICK} tickFormatter={formatTick} />
             <Tooltip cursor={CURSOR} contentStyle={TOOLTIP_STYLE} formatter={formatTooltip} />

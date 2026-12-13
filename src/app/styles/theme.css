@@ -1,0 +1,46 @@
+@theme {
+  --color-leaf-50: #eef6ea;
+  --color-leaf-100: #d9ecd2;
+  --color-leaf-300: #9fcd92;
+  --color-leaf-500: #4e9a4a;
+  --color-leaf-600: #3f8540;
+  --color-leaf-800: #2a5a2c;
+  --color-coin-100: #fff3cc;
+  --color-coin-400: #f5c33b;
+  --color-coin-600: #8a6200;
+  --color-ink: #24321f;
+  --color-ink-soft: #5b6b55;
+  --color-berry: #a93b30;
+  --color-tide-400: #5b8fd1;
+  --color-tide-600: #2f5f9e;
+
+  --color-berry-dark: #8c3027;
+
+  /* Hairlines: dividers between content, and the stronger border of controls. */
+  --color-line: color-mix(in srgb, var(--color-leaf-500) 18%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--color-leaf-500) 30%, transparent);
+
+  --radius-control: 0.5rem;
+  --radius-row: 0.75rem;
+  --radius-card: 1rem;
+
+  --shadow-popup: 0 12px 28px -14px color-mix(in srgb, var(--color-leaf-800) 45%, transparent);
+
+  --font-num: var(--font-sans);
+}
+
+/*
+ * Categorical chart hues, assigned in this fixed order and never cycled. The order keeps neighbouring slices
+ * apart for color-vision deficiencies; the lighter hues fall below 3:1 on the panel, so charts always pair them
+ * with a labelled legend.
+ */
+:root {
+  --chart-1: #2a78d6;
+  --chart-2: #eb6834;
+  --chart-3: #1baf7a;
+  --chart-4: #eda100;
+  --chart-5: #e87ba4;
+  --chart-6: #3f8540;
+  --chart-7: #6250d6;
+  --chart-8: #e34948;
+}

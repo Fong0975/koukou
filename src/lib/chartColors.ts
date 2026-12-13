@@ -1,4 +1,4 @@
-/** Number of categorical chart hues defined in `globals.css` (`--chart-1` … `--chart-8`). */
+/** Number of categorical chart hues defined in `styles/theme.css` (`--chart-1` … `--chart-8`). */
 export const CHART_SLOTS = 8;
 
 /**

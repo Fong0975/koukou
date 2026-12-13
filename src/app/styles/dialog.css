@@ -1,0 +1,25 @@
+dialog::backdrop {
+  background: color-mix(in srgb, var(--color-ink) 28%, transparent);
+  backdrop-filter: blur(3px);
+}
+
+dialog[open] > .dialog-panel {
+  animation: dialog-in 180ms ease-out;
+}
+
+/* The scrolling part of a dialog panel, below its fixed header. */
+.dialog-body {
+  overscroll-behavior: contain;
+}
+
+/* Keeps the body's scrollbar clear of the panel's rounded bottom corners (--radius-card). */
+.dialog-body::-webkit-scrollbar-track {
+  margin-block-end: var(--radius-card);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}

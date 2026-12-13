@@ -46,7 +46,7 @@ export function ChargeReminderDays({ days, onChange }: ChargeReminderDaysProps) 
   };
 
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-2">
       {canAdd && (
         <div>
           <div className="flex items-center gap-2 text-sm">
@@ -85,10 +85,7 @@ export function ChargeReminderDays({ days, onChange }: ChargeReminderDaysProps) 
           {days.map((day) => {
             const label = formatReminderChip(day);
             return (
-              <li
-                key={day}
-                className="inline-flex items-center gap-0.5 rounded-full bg-leaf-100/80 py-0.5 pr-0.5 pl-3 text-sm text-leaf-800"
-              >
+              <li key={day} className="badge badge-leaf gap-0.5 pr-0.5">
                 <span className="font-num">{label}</span>
                 <button
                   type="button"

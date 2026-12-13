@@ -18,7 +18,7 @@ export function MonthToolbar({ titleId, cursor, today, onChange }: MonthToolbarP
   const isCurrentMonth = cursor.year === today.year && cursor.month === today.month;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-1 pb-2.5 sm:px-7">
+    <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-1 pb-2 sm:px-7">
       <div className="flex items-center gap-3">
         <h2 id={titleId} className="font-num text-lg font-semibold">
           {cursor.year} 年 {cursor.month} 月

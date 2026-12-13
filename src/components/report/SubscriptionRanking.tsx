@@ -23,7 +23,7 @@ export function SubscriptionRanking({ ranking }: { ranking: RankedSubscription[]
             </span>
             <ConvertedAmounts totals={totals} twdCents={twdCents} layout="popup" />
           </div>
-          <div aria-hidden="true" className="mt-1.5 ml-7 h-1.5 rounded-full bg-leaf-100">
+          <div aria-hidden="true" className="mt-2 ml-7 h-1.5 rounded-full bg-leaf-100">
             <div className="h-full rounded-full bg-leaf-500" style={{ width: `${share * 100}%` }} />
           </div>
         </li>

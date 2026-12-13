@@ -1,0 +1,19 @@
+/* The logo's arrows turn once on load, like a payment cycle coming round. */
+@keyframes cycle-turn {
+  from {
+    transform: rotate(-300deg);
+  }
+}
+
+.cycle-turn {
+  animation: cycle-turn 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

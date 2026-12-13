@@ -52,7 +52,7 @@ export function BillingCalendar({ month, today, occurrences, expiries, reserveTo
             <th
               key={label}
               scope="col"
-              className="relative py-1.5 text-sm font-normal text-ink-soft after:absolute after:-inset-x-0.5 after:bottom-0 after:h-px after:bg-leaf-500/20"
+              className="relative py-2 text-sm font-normal text-ink-soft after:absolute after:-inset-x-0.5 after:bottom-0 after:h-px after:bg-line"
             >
               {label}
             </th>

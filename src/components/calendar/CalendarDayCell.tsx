@@ -45,7 +45,7 @@ export function CalendarDayCell({
   return (
     <td
       aria-label={cellLabel(day, isToday, occurrences, expiries, reserveTotal)}
-      className="h-16 rounded-xl bg-white/45 p-1 align-top sm:h-28 sm:p-1.5"
+      className="h-16 rounded-row bg-white/45 p-1 align-top sm:h-28 sm:p-2"
     >
       <span
         className={`inline-grid size-6 place-items-center rounded-full font-num text-sm ${

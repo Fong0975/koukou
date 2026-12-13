@@ -60,7 +60,7 @@ export function DistributionChart({ title, groups }: DistributionChartProps) {
       ) : (
         <RatesPending />
       )}
-      <ul aria-label={title} className="mt-3 flex flex-col gap-1.5">
+      <ul aria-label={title} className="mt-3 flex flex-col gap-2">
         {shown.map((group, slot) => (
           <li key={group.key} className="flex items-start justify-between gap-3 text-sm">
             <span className="flex min-w-0 items-center gap-2 break-words">

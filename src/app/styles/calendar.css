@@ -1,0 +1,62 @@
+@layer components {
+  /* One charge, contract expiry or reserve total listed in a calendar day; the variant adds the colors. */
+  .cal-chip {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.25rem;
+    border-radius: var(--radius-control);
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .cal-chip-charge {
+    background: color-mix(in srgb, var(--color-coin-100) 90%, transparent);
+    color: var(--color-coin-600);
+  }
+
+  .cal-chip-expiry {
+    background: color-mix(in srgb, var(--color-berry) 10%, transparent);
+    color: var(--color-berry);
+  }
+
+  .cal-chip-reserve {
+    background: color-mix(in srgb, var(--color-tide-400) 12%, transparent);
+    color: var(--color-tide-600);
+  }
+
+  /* The "+N" chip standing for the chips a day has no room to list; neutral, since it mixes every kind. */
+  .cal-chip-more {
+    align-items: center;
+    padding: 0.125rem 0.5rem;
+    background: color-mix(in srgb, var(--color-ink-soft) 12%, transparent);
+    color: var(--color-ink-soft);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .cal-chip-more:hover {
+    background: color-mix(in srgb, var(--color-ink-soft) 20%, transparent);
+  }
+
+  /* Count of one kind in a narrow-screen calendar day, with a highlighter stroke in the color of its kind. */
+  .cal-mark {
+    min-width: 1.125rem;
+    font-size: 0.75rem;
+    line-height: 0.875rem;
+    box-shadow: inset 0 -0.3125rem 0 color-mix(in srgb, var(--cal-mark-color) 45%, transparent);
+  }
+
+  .cal-mark-charge {
+    --cal-mark-color: var(--color-coin-400);
+  }
+
+  .cal-mark-expiry {
+    --cal-mark-color: var(--color-berry);
+  }
+
+  .cal-mark-reserve {
+    --cal-mark-color: var(--color-tide-400);
+  }
+}
