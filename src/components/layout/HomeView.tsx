@@ -64,8 +64,8 @@ export function HomeView() {
       </div>
 
       {/* The only scrolling region, full viewport width so its scrollbar sits at the window edge. */}
-      <main className="mt-4 min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-7xl px-4 pt-4 pb-16 sm:px-6">
+      <main className="mt-2 min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto max-w-7xl px-4 pt-2 pb-16 sm:px-6">
           <CalendarSection
             toolbarSlot={toolbarSlot}
             items={subscriptions.items}
