@@ -78,8 +78,8 @@ export function MonthSummary({ occurrences, year, yearTotal, yearTwdCents, rates
     >
       {occurrences.length > 0 && (
         <div className="flex flex-col gap-5">
-          <GroupTotalsList title="依類別" groups={summary.byCategory} rates={rates} />
-          <PaymentTypeTotalsList title="依付款方式" sections={summary.byPaymentType} rates={rates} />
+          <GroupTotalsList title="依類型" groups={summary.byCategory} rates={rates} />
+          <PaymentTypeTotalsList title="依扣款方式" sections={summary.byPaymentType} rates={rates} />
         </div>
       )}
     </CollapsibleCard>

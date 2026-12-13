@@ -49,7 +49,7 @@ export function CalendarDayCell({
     >
       <span
         className={`inline-grid size-6 place-items-center rounded-full font-num text-sm ${
-          isToday ? "bg-leaf-600 font-semibold text-white" : "text-ink-soft"
+          isToday ? "bg-leaf-600 font-semibold text-white" : "text-ink"
         }`}
       >
         {day}

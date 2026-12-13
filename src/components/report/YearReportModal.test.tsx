@@ -14,7 +14,7 @@ const phone = makeSubscription({
   schedules: [{ id: 10, cycle: "MONTHLY", dayOfWeek: null, dayOfMonth: 15, month: null }],
 });
 
-const SECTIONS = ["每月扣款", "依類別", "依付款方式", "項目排行"];
+const SECTIONS = ["每月扣款", "依類型", "依扣款方式", "項目排行"];
 
 describe("YearReportModal", () => {
   const tests: { name: string; initialYear: number; click?: "上一年" | "下一年"; expectedEmpty: string | null }[] = [

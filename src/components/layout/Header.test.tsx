@@ -35,7 +35,7 @@ describe("Header", () => {
       fireEvent.click(screen.getByRole("button", { name: "年度報表" }));
       expect(onOpenReport).toHaveBeenCalledTimes(1);
 
-      fireEvent.click(screen.getByRole("button", { name: "資料備份" }));
+      fireEvent.click(screen.getByRole("button", { name: "更多選項" }));
       await act(async () => {
         fireEvent.click(screen.getByRole("menuitem", { name: "匯出備份" }));
         await flushPromises();
@@ -43,11 +43,11 @@ describe("Header", () => {
       expect(onExport).toHaveBeenCalledTimes(1);
 
       // Narrow screens reach the report through the menu instead of the hidden header button.
-      fireEvent.click(screen.getByRole("button", { name: "資料備份" }));
+      fireEvent.click(screen.getByRole("button", { name: "更多選項" }));
       fireEvent.click(screen.getByRole("menuitem", { name: "年度報表" }));
       expect(onOpenReport).toHaveBeenCalledTimes(2);
 
-      fireEvent.click(screen.getByRole("button", { name: "資料備份" }));
+      fireEvent.click(screen.getByRole("button", { name: "更多選項" }));
       fireEvent.click(screen.getByRole("menuitem", { name: "通知設定" }));
       expect(onOpenSettings).toHaveBeenCalledTimes(1);
     });

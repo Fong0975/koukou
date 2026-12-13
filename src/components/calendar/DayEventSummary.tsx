@@ -1,6 +1,6 @@
 import type { Occurrence } from "@/lib/billing/billingOccurrences";
 import type { ContractExpiry } from "@/lib/billing/contractExpiries";
-import { RESERVE_ICON, RESERVE_LABEL, RESERVE_TOTAL_NAME } from "@/lib/date/calendarDay";
+import { RESERVE_ICON, RESERVE_LABEL, RESERVE_TOTAL_NAME, type Chip } from "@/lib/date/calendarDay";
 import { formatAmountText } from "@/lib/format/money";
 import type { SubscriptionDto } from "@/types/dto";
 import { HoverTapPopup, type PopupAlign } from "../ui/HoverTapPopup";
@@ -28,7 +28,7 @@ function triggerLabel(day: number, chargeCount: number, expiryCount: number, has
 
 interface NameSectionProps {
   heading: string;
-  /** Text colour of the heading, matching the trigger's dot. */
+  /** Text colour of the heading, matching the trigger's marker. */
   headingClassName: string;
   /** The list's accessible name. */
   label: string;
@@ -37,7 +37,7 @@ interface NameSectionProps {
 }
 
 /**
- * Popup section: a heading tinted like its dot, over the subscription names indented beneath it, each with its
+ * Popup section: a heading tinted like its marker, over the subscription names indented beneath it, each with its
  * category icon and, for charges, its amount on the right. A wrapped name stays indented past the icon.
  *
  * @param props.heading - The section's title.
@@ -64,10 +64,15 @@ function NameSection({ heading, headingClassName, label, items }: NameSectionPro
   );
 }
 
+/** A count in the trigger, highlighted in the color of its kind. */
+function CountMarker({ variant, count }: { variant: Chip["variant"]; count: number }) {
+  return <span className={`cal-mark cal-mark-${variant}`}>{count}</span>;
+}
+
 /**
  * Narrow-screen marker of a day's contract expiries, charges and reserve total, from most to least severe: a
- * red dot with the expiry count, a gold dot with the charge count and a blue dot for the reserve that, on mouse
- * hover or a tap, pop up their names under a heading per kind in the same order.
+ * count of expiries highlighted red, one of charges highlighted yellow and one for the reserve highlighted blue
+ * that, on mouse hover or a tap, pop up their names under a heading per kind in the same order.
  *
  * @param props.day - Day of the month, used in the accessible names.
  * @param props.occurrences - Charges falling on this day.
@@ -82,26 +87,12 @@ export function DayEventSummary({ day, occurrences, expiries, reserveTotal, alig
       label={triggerLabel(day, occurrences.length, expiries.length, reserveTotal !== null)}
       align={align}
       className="mt-1 sm:hidden"
-      triggerClassName="flex w-full flex-wrap items-center justify-center gap-x-1.5 rounded-md px-1 py-0.5 font-num text-xs"
+      triggerClassName="flex w-full flex-col items-center gap-0.5 rounded-md py-0.5 font-num"
       trigger={
         <>
-          {expiries.length > 0 && (
-            <span className="flex items-center gap-1 text-berry">
-              <span className="size-1.5 rounded-full bg-berry" />
-              {expiries.length}
-            </span>
-          )}
-          {occurrences.length > 0 && (
-            <span className="flex items-center gap-1 text-coin-600">
-              <span className="size-1.5 rounded-full bg-coin-400" />
-              {occurrences.length}
-            </span>
-          )}
-          {reserveTotal !== null && (
-            <span className="flex items-center gap-1 text-tide-600">
-              <span className="size-1.5 rounded-full bg-tide-400" />1
-            </span>
-          )}
+          {expiries.length > 0 && <CountMarker variant="expiry" count={expiries.length} />}
+          {occurrences.length > 0 && <CountMarker variant="charge" count={occurrences.length} />}
+          {reserveTotal !== null && <CountMarker variant="reserve" count={1} />}
         </>
       }
     >

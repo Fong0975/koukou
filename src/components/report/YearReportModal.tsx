@@ -47,8 +47,8 @@ export function YearReportModal({ items, initialYear, onClose }: YearReportModal
             <MonthlyBarChart months={months} averageTwdCents={highlights.monthlyAverageTwdCents} />
           </ReportSection>
           <div className="grid gap-4 md:grid-cols-2">
-            <DistributionChart title="依類別" groups={byCategory} />
-            <DistributionChart title="依付款方式" groups={byPaymentMethod} />
+            <DistributionChart title="依類型" groups={byCategory} />
+            <DistributionChart title="依扣款方式" groups={byPaymentMethod} />
           </div>
           <ReportSection title="項目排行">
             <SubscriptionRanking ranking={ranking} />

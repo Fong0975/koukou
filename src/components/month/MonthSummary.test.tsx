@@ -84,7 +84,7 @@ describe("MonthSummary", () => {
       expect([...(headline?.children ?? [])].map((line) => line.textContent)).toEqual(tt.expectedHeadline);
       expect(screen.getByText("2026 年度總計").nextElementSibling?.textContent).toBe(tt.expectedYear);
       for (const text of tt.expectedTexts) expect(screen.getByText(text)).toBeVisible();
-      const breakdowns = ["依類別", "依付款方式", "信用卡"];
+      const breakdowns = ["依類型", "依扣款方式", "信用卡"];
       for (const name of breakdowns) expect(screen.queryByRole("heading", { name })).not.toBeInTheDocument();
 
       // The count line, not the title, toggles the breakdowns.

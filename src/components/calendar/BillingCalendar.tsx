@@ -49,7 +49,11 @@ export function BillingCalendar({ month, today, occurrences, expiries, reserveTo
       <thead>
         <tr>
           {WEEKDAY_LABELS.map((label) => (
-            <th key={label} scope="col" className="py-1.5 text-sm font-normal text-ink-soft">
+            <th
+              key={label}
+              scope="col"
+              className="relative py-1.5 text-sm font-normal text-ink-soft after:absolute after:-inset-x-0.5 after:bottom-0 after:h-px after:bg-leaf-500/20"
+            >
               {label}
             </th>
           ))}

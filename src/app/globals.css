@@ -9,10 +9,10 @@
   --color-leaf-800: #2a5a2c;
   --color-coin-100: #fff3cc;
   --color-coin-400: #f5c33b;
-  --color-coin-600: #c9901a;
+  --color-coin-600: #8a6200;
   --color-ink: #24321f;
   --color-ink-soft: #5b6b55;
-  --color-berry: #c2493d;
+  --color-berry: #a93b30;
   --color-tide-400: #5b8fd1;
   --color-tide-600: #2f5f9e;
 
@@ -211,7 +211,7 @@ dialog:focus-visible {
     color: #fff;
   }
   .btn-danger:hover:not(:disabled) {
-    background: #a63a30;
+    background: #8c3027;
   }
 
   /* Floating panel opened from a trigger, e.g. a calendar day's charges or an amount's breakdown. */
@@ -250,7 +250,7 @@ dialog:focus-visible {
     color: var(--color-coin-600);
   }
   .cal-chip-expiry {
-    background: rgb(194 73 61 / 0.1);
+    background: rgb(169 59 48 / 0.1);
     color: var(--color-berry);
   }
   .cal-chip-reserve {
@@ -269,6 +269,23 @@ dialog:focus-visible {
   }
   .cal-chip-more:hover {
     background: rgb(91 107 85 / 0.2);
+  }
+
+  /* Count of one kind in a narrow-screen calendar day, with a highlighter stroke in the color of its kind. */
+  .cal-mark {
+    min-width: 1.125rem;
+    font-size: 0.75rem;
+    line-height: 0.875rem;
+    box-shadow: inset 0 -0.3125rem 0 color-mix(in srgb, var(--cal-mark-color) 45%, transparent);
+  }
+  .cal-mark-charge {
+    --cal-mark-color: var(--color-coin-400);
+  }
+  .cal-mark-expiry {
+    --cal-mark-color: var(--color-berry);
+  }
+  .cal-mark-reserve {
+    --cal-mark-color: var(--color-tide-400);
   }
 
   .icon-btn {
