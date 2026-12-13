@@ -13,7 +13,11 @@ body {
   min-height: 100dvh;
   color: var(--color-ink);
   font-family: var(--font-sans);
-  background: var(--color-page);
+  background:
+    radial-gradient(48rem 36rem at 8% -6%, #cfe8c4 0%, transparent 62%),
+    radial-gradient(44rem 36rem at 104% 104%, #ffe5a0 0%, transparent 60%),
+    radial-gradient(30rem 24rem at 70% 18%, #e4f2dc 0%, transparent 70%), var(--color-page);
+  background-attachment: fixed;
 }
 
 :focus-visible {

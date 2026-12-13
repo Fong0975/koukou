@@ -43,15 +43,18 @@
     background: var(--color-raised);
   }
 
-  /* Filled secondary action, so it reads as a button on panels without competing with the primary one. */
+  /*
+   * Filled secondary action, so it reads as a button on panels without competing with the primary one. Tinted
+   * green, since a grey fill would look disabled.
+   */
   .btn-soft {
-    background: var(--color-raised);
-    color: var(--color-ink);
-    border: 1px solid var(--color-line-strong);
+    background: var(--color-leaf-100);
+    color: var(--color-leaf-800);
+    border: 1px solid color-mix(in srgb, var(--color-leaf-600) 35%, transparent);
   }
 
   .btn-soft:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--color-ink) 10%, var(--color-raised));
+    background: color-mix(in srgb, var(--color-leaf-500) 14%, var(--color-leaf-100));
   }
 
   .btn-soft:disabled {
