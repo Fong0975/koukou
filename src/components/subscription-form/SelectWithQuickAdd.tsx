@@ -52,7 +52,7 @@ export function SelectWithQuickAdd(props: SelectWithQuickAddProps) {
         {!adding && (
           <button
             type="button"
-            className="mb-1 inline-flex items-center gap-1 text-sm text-leaf-600 hover:text-leaf-800"
+            className="mb-1 inline-flex items-center gap-1 text-sm text-ink-soft hover:text-ink"
             onClick={() => setAdding(true)}
           >
             <PlusIcon width={14} height={14} />

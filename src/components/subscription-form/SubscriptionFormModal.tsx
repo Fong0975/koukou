@@ -65,7 +65,6 @@ export function SubscriptionFormModal(props: SubscriptionFormModalProps) {
       title={initial ? "編輯扣款" : "新增扣款"}
       dirty={isDraftChanged(initialDraft, draft)}
       onClose={onClose}
-      titleClassName="font-semibold"
     >
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
         <SubscriptionBasicsSection

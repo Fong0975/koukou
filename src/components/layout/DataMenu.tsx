@@ -25,13 +25,16 @@ interface MenuItemProps {
   children: ReactNode;
 }
 
+/** Accessible name of both the trigger and the menu it opens. */
+const MENU_LABEL = "更多選項";
+
 /** One action of the menu. */
 function MenuItem({ icon, onClick, disabled, className = "", children }: MenuItemProps) {
   return (
     <button
       type="button"
       role="menuitem"
-      className={`flex items-center gap-2 rounded-lg px-3 py-2 text-left whitespace-nowrap hover:bg-leaf-100/80 disabled:opacity-55 ${className}`}
+      className={`flex items-center gap-2 rounded-control px-3 py-2 text-left whitespace-nowrap hover:bg-raised disabled:opacity-55 ${className}`}
       onClick={onClick}
       disabled={disabled}
     >
@@ -84,7 +87,7 @@ export function DataMenu({ onOpenReport, onOpenSettings, onExport, onImportFile 
       <button
         type="button"
         className="icon-btn"
-        aria-label="資料備份"
+        aria-label={MENU_LABEL}
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={toggle}
@@ -92,7 +95,7 @@ export function DataMenu({ onOpenReport, onOpenSettings, onExport, onImportFile 
         <MoreIcon />
       </button>
       {open && (
-        <div role="menu" aria-label="資料備份" className="popup right-0 flex max-w-none flex-col text-sm">
+        <div role="menu" aria-label={MENU_LABEL} className="popup right-0 flex max-w-none flex-col text-sm">
           <MenuItem icon={<ChartIcon />} onClick={closeThen(onOpenReport)} disabled={pending} className="sm:hidden">
             年度報表
           </MenuItem>

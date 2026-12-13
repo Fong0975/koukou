@@ -1,0 +1,22 @@
+@layer components {
+  /* Small pill labelling an item, e.g. a billing day or a status; a tone class adds the colors. */
+  .badge {
+    @apply inline-flex items-center rounded-full px-3 py-0.5 text-sm;
+  }
+
+  .badge-neutral {
+    @apply bg-raised text-ink;
+  }
+
+  .badge-coin {
+    @apply bg-coin-100/90 text-coin-600;
+  }
+
+  .badge-muted {
+    @apply text-ink-soft inset-ring inset-ring-ink-soft/30;
+  }
+
+  .badge-berry {
+    @apply bg-berry/10 text-berry;
+  }
+}

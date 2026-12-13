@@ -57,12 +57,10 @@ export function MonthSummary({ occurrences, year, yearTotal, yearTwdCents, rates
             popupAlign="start"
             className="items-start text-3xl font-semibold"
           />
+          <p className="mt-1 text-sm text-ink-soft">
+            共 {occurrences.length} 次扣款，來自 {summary.subscriptionCount} 個項目
+          </p>
         </div>
-      }
-      toggle={
-        <span className="text-sm text-ink-soft">
-          共 {occurrences.length} 次扣款，來自 {summary.subscriptionCount} 個項目
-        </span>
       }
       footer={
         <CardFooter label={`${year} 年度總計`}>
@@ -78,8 +76,8 @@ export function MonthSummary({ occurrences, year, yearTotal, yearTwdCents, rates
     >
       {occurrences.length > 0 && (
         <div className="flex flex-col gap-5">
-          <GroupTotalsList title="依類別" groups={summary.byCategory} rates={rates} />
-          <PaymentTypeTotalsList title="依付款方式" sections={summary.byPaymentType} rates={rates} />
+          <GroupTotalsList title="依類型" groups={summary.byCategory} rates={rates} />
+          <PaymentTypeTotalsList title="依扣款方式" sections={summary.byPaymentType} rates={rates} />
         </div>
       )}
     </CollapsibleCard>

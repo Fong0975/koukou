@@ -28,7 +28,7 @@ export function ConvertedTotalPopup({ total, breakdown, align, className = "" }:
       label={`${total}，查看換算前金額`}
       align={align}
       className={`flex font-num tabular-nums ${className}`}
-      triggerClassName="inline-flex items-center gap-1 rounded-md"
+      triggerClassName="inline-flex items-center gap-1 rounded-control"
       trigger={
         <>
           <InfoIcon className="size-[0.8em] shrink-0 text-ink-soft" />

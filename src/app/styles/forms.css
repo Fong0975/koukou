@@ -1,0 +1,184 @@
+@layer components {
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .field-sm {
+    min-height: 2rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-control);
+    font-size: 0.8125rem;
+  }
+
+  /*
+   * iOS WebKit draws date/time inputs as native controls whose width ignores the author's
+   * width and box-sizing, so a full-width field overflows its container by its padding.
+   * Dropping the native appearance makes them size like text inputs; the picker still opens.
+   */
+  .field:is([type="date"], [type="time"], [type="month"], [type="datetime-local"]) {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+  }
+
+  .field:focus-visible {
+    border-color: var(--color-leaf-600);
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--color-berry);
+  }
+
+  .field:disabled,
+  .option-box:has(:disabled) {
+    background: var(--color-raised);
+    color: var(--color-ink-soft);
+    cursor: not-allowed;
+  }
+
+  .option-box :disabled {
+    cursor: not-allowed;
+  }
+
+  /*
+   * Chromium on Windows opens a <select>'s native popup as a separate OS window that shows
+   * black for about a second before its options appear. Where supported, base-select draws
+   * the popup inside the page instead; other browsers keep the native popup.
+   */
+  @supports (appearance: base-select) {
+    select.field,
+    select.field::picker(select) {
+      appearance: base-select;
+    }
+    select.field {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    select.field::picker-icon {
+      margin-inline-start: auto;
+      color: var(--color-ink-soft);
+      transition: rotate 150ms;
+    }
+    select.field:open::picker-icon {
+      rotate: 180deg;
+    }
+    select.field::picker(select) {
+      margin-block: 0.5rem;
+      padding: 0.25rem;
+      max-height: 18rem;
+      border: 1px solid var(--color-line-strong);
+      border-radius: var(--radius-row);
+      background: var(--color-surface);
+      color: var(--color-ink);
+      box-shadow: var(--shadow-popup);
+    }
+    select.field option {
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-control);
+    }
+    select.field option:hover,
+    select.field option:focus-visible {
+      background: var(--color-raised);
+      outline: none;
+    }
+    select.field option:checked {
+      background: var(--color-leaf-100);
+      color: var(--color-leaf-800);
+    }
+    select.field option::checkmark {
+      display: none;
+    }
+  }
+
+  .field-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
+  }
+
+  .field-error {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--color-berry);
+  }
+
+  /*
+   * Red asterisk after a required field's label, showing its data-tooltip on hover. Both are generated
+   * content, so neither changes the label's text or the field's accessible name; the field itself carries
+   * aria-required instead.
+   */
+  .required-mark {
+    position: relative;
+    margin-left: 0.125rem;
+    color: var(--color-berry);
+    cursor: help;
+  }
+
+  .required-mark::before {
+    content: "*";
+  }
+
+  .required-mark::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: 50%;
+    translate: -50% 0;
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-control);
+    background: var(--color-ink);
+    color: #fff;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+
+  .required-mark:hover::after {
+    opacity: 1;
+  }
+
+  /* A titled group of form fields; groups after the first are set off by a divider. */
+  .form-section + .form-section {
+    border-top: 1px solid var(--color-line);
+    padding-top: 1.25rem;
+  }
+
+  .form-section-title {
+    margin-bottom: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  /* Explanation under a form field. */
+  .field-hint {
+    @apply mt-2 text-sm text-ink-soft;
+  }
+
+  /* A checkbox in the app's green. */
+  .checkbox {
+    @apply size-4 accent-leaf-600;
+  }
+
+  /* Rows of an editable list such as the pauses or past amounts, set in under a rule on the left. */
+  .row-editor-list {
+    @apply mt-3 flex flex-col gap-2 border-l-2 border-line pl-3;
+  }
+
+  /* Bordered box grouping a form option with its explanation, e.g. a checkbox and its hint. */
+  .option-box {
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    padding: 0.5rem 0.75rem;
+  }
+}

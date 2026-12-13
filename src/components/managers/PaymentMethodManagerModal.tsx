@@ -65,7 +65,7 @@ export function PaymentMethodManagerModal({
           const headingId = `${headingIdPrefix}-${type}`;
           return (
             <section key={type} aria-labelledby={headingId}>
-              <h3 id={headingId} className="mb-2.5 px-1 text-leaf-800">
+              <h3 id={headingId} className="mb-2 px-1 font-semibold">
                 {PAYMENT_TYPE_LABELS[type]}
               </h3>
               <LookupManagerList

@@ -37,8 +37,8 @@ export function ChargeGroupSection({ group, order, rates }: ChargeGroupSectionPr
 
   return (
     <section aria-labelledby={titleId}>
-      <div className="flex items-start justify-between gap-3 border-b border-leaf-500/15 pb-1.5 text-sm">
-        <h3 id={titleId} className="font-semibold text-leaf-800">
+      <div className="flex items-start justify-between gap-3 border-b border-line pb-2 text-sm">
+        <h3 id={titleId} className="font-semibold">
           <IconLabel icon={group.icon} label={group.label} />
         </h3>
         <ConvertedAmounts

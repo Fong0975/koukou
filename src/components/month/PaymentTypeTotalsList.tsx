@@ -23,7 +23,7 @@ export function PaymentTypeTotalsList({ title, sections, rates }: PaymentTypeTot
       <div className="flex flex-col gap-3">
         {sections.map((section) => (
           <div key={section.type}>
-            <h4 className="mb-1 text-sm font-semibold text-leaf-800">{section.label}</h4>
+            <h4 className="mb-1 text-sm text-ink-soft">{section.label}</h4>
             <GroupTotalItems label={section.label} groups={section.groups} rates={rates} />
           </div>
         ))}

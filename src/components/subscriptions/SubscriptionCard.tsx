@@ -14,17 +14,17 @@ interface SubscriptionCardProps {
   onDelete: (item: SubscriptionDto) => void;
   /** Whether LINE reminders go out; the bell is hidden otherwise, since nothing would be sent. */
   remindersActive: boolean;
-  /** Whether the subscription is paused or has ended today; the card is dimmed and labelled then. */
+  /** Whether the subscription is paused or has ended today; the card is greyed and labelled then. */
   status?: SubscriptionStatus | null;
   /** Shows the category under the name, for lists not grouped under category headings. */
   showCategory?: boolean;
 }
 
 /**
- * Wide glass card for one recurring payment: name (with a bell when it has active LINE reminders), billing days,
+ * Wide card for one recurring payment: name (with a bell when it has active LINE reminders), billing days,
  * payment method, end date and note on the left, amount and edit/delete actions on the right. Stacks
  * vertically on narrow screens. The category is shown only with `showCategory`, since cards are normally listed
- * under their category heading. A paused or ended subscription is dimmed and carries a status pill; an ended one
+ * under their category heading. A paused or ended subscription is greyed, its billing days included, and carries a status pill; an ended one
  * leaves out the end date note, since the pill already shows the date.
  */
 export function SubscriptionCard({
@@ -39,14 +39,14 @@ export function SubscriptionCard({
 
   return (
     <article
-      className={`glass stitched flex flex-col gap-3 rounded-[1.5rem] p-5 sm:flex-row sm:items-center sm:gap-5 ${
-        status ? "opacity-75" : ""
+      className={`card stitched flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:gap-5 ${
+        status ? "bg-ink-soft/10" : ""
       }`}
       aria-labelledby={`sub-${item.id}-name`}
     >
       <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-1.5">
-          <h4 id={`sub-${item.id}-name`} className="min-w-0 text-lg leading-snug break-words">
+        <div className="flex items-center gap-2">
+          <h4 id={`sub-${item.id}-name`} className="min-w-0 leading-snug break-words">
             {item.name}
           </h4>
           {remindersActive && <ReminderBadge reminders={item.reminders} />}
@@ -58,14 +58,14 @@ export function SubscriptionCard({
             {item.category.name}
           </p>
         )}
-        <ul className="mt-1.5 flex flex-wrap gap-1.5" aria-label="扣款日">
+        <ul className="mt-2 flex flex-wrap gap-2" aria-label="扣款日">
           {item.schedules.map((schedule) => (
-            <li key={schedule.id} className="rounded-full bg-coin-100/90 px-2.5 py-0.5 text-sm text-coin-600">
+            <li key={schedule.id} className={`badge ${status ? "badge-muted" : "badge-coin"}`}>
               {formatSchedule(schedule)}
             </li>
           ))}
         </ul>
-        <p className="mt-2 flex items-center gap-2 px-2 text-sm text-ink-soft">
+        <p className="mt-2 flex items-center gap-2 text-sm text-ink-soft">
           <CardIcon className="shrink-0" />
           <span>{PAYMENT_TYPE_LABELS[item.paymentMethod.type]}</span>
           <span className="min-w-0 break-words text-ink">{item.paymentMethod.name}</span>
@@ -74,7 +74,7 @@ export function SubscriptionCard({
         {item.note && <p className="mt-1 line-clamp-2 text-sm text-ink-soft">{item.note}</p>}
       </div>
 
-      <div className="flex items-center justify-between gap-3 border-t border-leaf-500/15 pt-3 sm:justify-end sm:border-0 sm:pt-0">
+      <div className="flex items-center justify-between gap-3 border-t border-line pt-3 sm:justify-end sm:border-0 sm:pt-0">
         <p className="flex items-center gap-2">
           <span className="font-num text-sm font-medium text-ink-soft">{amount.prefix}</span>
           <span className="font-num text-2xl font-semibold tracking-tight tabular-nums">{amount.value}</span>

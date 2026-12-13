@@ -7,11 +7,9 @@ describe("CollapsibleCard", () => {
     name: string;
     collapsible?: boolean;
     withoutBody?: boolean;
-    /** A separate toggle line in place of the title. */
-    toggle?: string;
-    /** How many times to click the toggle before checking. */
+    /** How many times to click the title before checking. */
     clicks: number;
-    /** The toggle's aria-expanded, or null without a toggle. */
+    /** The title button's aria-expanded, or null without one. */
     expectedExpanded: boolean | null;
     expectedBodyVisible: boolean;
   }[] = [
@@ -26,21 +24,6 @@ describe("CollapsibleCard", () => {
     {
       name: "a non-collapsible card shows its body without a toggle",
       collapsible: false,
-      clicks: 0,
-      expectedExpanded: null,
-      expectedBodyVisible: true,
-    },
-    {
-      name: "a separate toggle line expands the body, leaving the title plain",
-      toggle: "共 3 項",
-      clicks: 1,
-      expectedExpanded: true,
-      expectedBodyVisible: true,
-    },
-    {
-      name: "a separate toggle line stays plain text when not collapsible",
-      collapsible: false,
-      toggle: "共 3 項",
       clicks: 0,
       expectedExpanded: null,
       expectedBodyVisible: true,
@@ -61,7 +44,6 @@ describe("CollapsibleCard", () => {
         <CollapsibleCard
           title="本月到期"
           header={<p>說明</p>}
-          toggle={tt.toggle}
           footer={<footer>小計</footer>}
           collapsible={tt.collapsible}
         >
@@ -72,20 +54,14 @@ describe("CollapsibleCard", () => {
           )}
         </CollapsibleCard>,
       );
-      const toggleName = tt.toggle ?? "本月到期";
-      for (let i = 0; i < tt.clicks; i++) fireEvent.click(screen.getByRole("button", { name: toggleName }));
+      for (let i = 0; i < tt.clicks; i++) fireEvent.click(screen.getByRole("button", { name: "本月到期" }));
 
       // Header, body (when given) and footer.
       expect(screen.getByRole("region", { name: "本月到期" }).children).toHaveLength(tt.withoutBody ? 2 : 3);
       expect(screen.getByRole("heading", { level: 2, name: "本月到期" })).toBeInTheDocument();
       expect(screen.getByText("說明")).toBeVisible();
       expect(screen.getByText("小計")).toBeVisible();
-      if (tt.toggle) {
-        expect(screen.getByText(tt.toggle)).toBeVisible();
-        expect(screen.queryByRole("button", { name: "本月到期" })).not.toBeInTheDocument();
-      }
-
-      const expanded = screen.queryByRole("button", { name: toggleName })?.getAttribute("aria-expanded") ?? null;
+      const expanded = screen.queryByRole("button", { name: "本月到期" })?.getAttribute("aria-expanded") ?? null;
       expect(expanded).toBe(tt.expectedExpanded === null ? null : `${tt.expectedExpanded}`);
       expect(screen.queryByRole("list", { name: "內容" }) !== null).toBe(tt.expectedBodyVisible);
     });

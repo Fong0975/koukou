@@ -27,8 +27,8 @@ describe("ReportHighlights", () => {
         每月平均: "NT$ 190",
         扣款次數: "4 次",
         扣款項目: "3 個",
-        最高月份: "5 月・NT$ 1,000",
-        最低月份: "1 月・NT$ 390",
+        "最高月份・5 月": "NT$ 1,000",
+        "最低月份・1 月": "NT$ 390",
       },
     },
     {
@@ -58,6 +58,8 @@ describe("ReportHighlights", () => {
       render(<ReportHighlights highlights={tt.highlights} />);
 
       expect(tiles()).toEqual(tt.expected);
+      expect(screen.getByText("年度總計").nextElementSibling).toHaveClass("text-3xl");
+      expect(screen.getByText("每月平均").nextElementSibling).not.toHaveClass("text-3xl");
     });
   }
 });

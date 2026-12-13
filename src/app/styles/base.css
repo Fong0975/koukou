@@ -1,0 +1,79 @@
+html {
+  color-scheme: light;
+  /* Reserves the scrollbar's space so locking the page under a dialog does not shift it. */
+  scrollbar-gutter: stable;
+}
+
+/* A modal <dialog> does not stop the page behind it from scrolling, so lock it while one is open. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  min-height: 100dvh;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(48rem 36rem at 8% -6%, #cfe8c4 0%, transparent 62%),
+    radial-gradient(44rem 36rem at 104% 104%, #ffe5a0 0%, transparent 60%),
+    radial-gradient(30rem 24rem at 70% 18%, #e4f2dc 0%, transparent 70%), var(--color-page);
+  background-attachment: fixed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-leaf-600);
+  outline-offset: 2px;
+}
+
+/* A field's ring hugs its border. Kept here because a layered rule would lose to the ring above. */
+.field:focus-visible {
+  outline-offset: 0;
+}
+
+/* A dialog only takes focus as a container when it opens; its controls keep their own ring. */
+dialog:focus-visible {
+  outline: none;
+}
+
+/*
+ * WebKit does not focus buttons on tap, so focus restored by script after a dialog closes
+ * is treated as keyboard focus and shows a ring. Touch-only devices have no keyboard
+ * navigation to show it for; text fields keep theirs.
+ */
+@media (hover: none) and (pointer: coarse) {
+  :focus-visible:not(.field) {
+    outline: none;
+  }
+}
+
+/*
+ * Thin, neutral scrollbars on every scrolling area. Chromium and Safari use the
+ * ::-webkit-scrollbar parts, which also allow a track margin (see .dialog-body); setting
+ * scrollbar-width/scrollbar-color there would disable them, so those apply only to Firefox.
+ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: padding-box color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--color-ink) 38%, transparent);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-ink) 30%, transparent) transparent;
+  }
+}

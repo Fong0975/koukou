@@ -28,7 +28,7 @@ export function NotificationSettingsModal({
   onClose,
 }: NotificationSettingsModalProps) {
   return (
-    <GuardedModal title="通知設定" onClose={onClose} titleClassName="font-semibold">
+    <GuardedModal title="通知設定" onClose={onClose}>
       {setting ? (
         <NotificationSettingsForm setting={setting} onSave={onSave} onSendTest={onSendTest} onClose={onClose} />
       ) : loadError ? (

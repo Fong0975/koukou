@@ -130,6 +130,9 @@ describe("SubscriptionCard", () => {
           .getAllByRole("listitem")
           .map((li) => li.textContent),
       ).toEqual(tt.schedules);
+      for (const li of within(list).getAllByRole("listitem")) {
+        expect(li).toHaveClass(tt.status ? "badge-muted" : "badge-coin");
+      }
       expect(list.nextElementSibling).toHaveTextContent(tt.item.paymentMethod.name);
       if (tt.bell) {
         expect(screen.getByRole("img", { name: tt.bell })).toHaveAttribute("title", tt.bell);
@@ -137,8 +140,8 @@ describe("SubscriptionCard", () => {
         expect(screen.queryByRole("img", { name: /LINE 提醒/ })).not.toBeInTheDocument();
       }
       const article = screen.getByRole("article", { name: tt.item.name });
-      if (tt.status) expect(article).toHaveClass("opacity-75");
-      else expect(article).not.toHaveClass("opacity-75");
+      if (tt.status) expect(article).toHaveClass("bg-ink-soft/10");
+      else expect(article).not.toHaveClass("bg-ink-soft/10");
     });
   }
 

@@ -7,8 +7,8 @@ export const APP_SHORT_NAME = "扣扣帳本";
 /** One-line description of the app. */
 export const APP_DESCRIPTION = "把每一筆定期扣款整理在同一個地方";
 
-/** Browser UI color for the installed app; matches `--color-leaf-500` in globals.css. */
-export const THEME_COLOR = "#4e9a4a";
-
-/** Splash-screen color for the installed app; matches the page background in globals.css. */
+/** Splash-screen color for the installed app; matches `--color-page` in styles/theme.css. */
 export const BACKGROUND_COLOR = "#f4f8ef";
+
+/** Browser UI color, the same as the page so the two read as one surface. */
+export const THEME_COLOR = BACKGROUND_COLOR;

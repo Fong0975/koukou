@@ -14,7 +14,7 @@ interface CardFooterProps {
  */
 export function CardFooter({ label, children }: CardFooterProps) {
   return (
-    <footer className="flex items-start justify-between gap-3 border-t border-leaf-500/15 pt-4">
+    <footer className="flex items-start justify-between gap-3 border-t border-line pt-4">
       <span className="shrink-0 text-sm text-ink-soft">{label}</span>
       {children}
     </footer>

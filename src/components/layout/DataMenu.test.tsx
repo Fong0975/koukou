@@ -5,7 +5,7 @@ import { DataMenu } from "./DataMenu";
 
 const backupFile = new File(["{}"], "koukou-backup-20261019.json", { type: "application/json" });
 
-const toggle = () => fireEvent.click(screen.getByRole("button", { name: "資料備份" }));
+const toggle = () => fireEvent.click(screen.getByRole("button", { name: "更多選項" }));
 const choose = (name: string) => fireEvent.click(screen.getByRole("menuitem", { name }));
 const pickFiles = (files: File[]) => fireEvent.change(screen.getByLabelText("選擇備份檔"), { target: { files } });
 
@@ -130,8 +130,8 @@ describe("DataMenu", () => {
         });
       }
 
-      expect(screen.getByRole("button", { name: "資料備份" })).toHaveAttribute("aria-expanded", `${tt.expectedOpen}`);
-      expect(screen.queryByRole("menu", { name: "資料備份" }) !== null).toBe(tt.expectedOpen);
+      expect(screen.getByRole("button", { name: "更多選項" })).toHaveAttribute("aria-expanded", `${tt.expectedOpen}`);
+      expect(screen.queryByRole("menu", { name: "更多選項" }) !== null).toBe(tt.expectedOpen);
       if (tt.expectedAlert) expect(screen.getByRole("alert")).toHaveTextContent(tt.expectedAlert);
       else expect(screen.queryByRole("alert")).not.toBeInTheDocument();
       expect(onExport).toHaveBeenCalledTimes(tt.expectedExports);

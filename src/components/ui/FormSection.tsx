@@ -7,7 +7,7 @@ interface FormSectionProps {
 
 /**
  * A titled group of form fields, named by its title. Sections placed one after another are set off by a
- * divider (see `.form-section` in globals.css).
+ * divider (see `.form-section` in styles/forms.css).
  *
  * @param props.title - Heading of the group, also its accessible name.
  * @param props.children - The fields of the group, stacked.

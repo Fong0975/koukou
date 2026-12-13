@@ -1,0 +1,111 @@
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color 150ms,
+      transform 150ms;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--color-leaf-600);
+    color: #fff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-leaf-800);
+  }
+
+  .btn-ghost {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line-strong);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--color-raised);
+  }
+
+  /*
+   * Filled secondary action, so it reads as a button on panels without competing with the primary one. Tinted
+   * green, since a grey fill would look disabled.
+   */
+  .btn-soft {
+    background: var(--color-leaf-100);
+    color: var(--color-leaf-800);
+    border: 1px solid color-mix(in srgb, var(--color-leaf-600) 35%, transparent);
+  }
+
+  .btn-soft:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-leaf-500) 14%, var(--color-leaf-100));
+  }
+
+  .btn-soft:disabled {
+    background: var(--color-raised);
+    color: var(--color-ink-soft);
+    border-color: transparent;
+  }
+
+  /* Compact variants for controls that sit beside a heading rather than being the main action. */
+  .btn-sm {
+    min-height: 2rem;
+    /* The extra bottom padding lifts Chinese text, which otherwise sits low in so short a button. */
+    padding: 0.25rem 0.75rem 0.375rem;
+    font-size: 0.8125rem;
+  }
+
+  .btn-danger {
+    background: var(--color-berry);
+    color: #fff;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: var(--color-berry-dark);
+  }
+
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    color: var(--color-ink-soft);
+  }
+
+  .icon-btn:hover:not(:disabled) {
+    background: var(--color-raised);
+    color: var(--color-ink);
+  }
+
+  .icon-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .icon-btn-sm {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .icon-btn-sm svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}

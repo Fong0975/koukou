@@ -9,13 +9,13 @@ describe("SubscriptionStatusBadge", () => {
       name: "a pause shows its end date",
       status: { kind: "paused", until: "2026-04-30" },
       text: "暫停中・至 2026/04/30",
-      tone: "text-coin-600",
+      tone: "badge-coin",
     },
     {
       name: "an ended subscription shows its end date as a warning",
       status: { kind: "ended", endDate: "2026-06-30" },
       text: "已到期・2026/06/30",
-      tone: "text-berry",
+      tone: "badge-berry",
     },
   ];
 

@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { GroupShare } from "@/lib/billing/yearReport";
-import { DistributionChart } from "./DistributionChart";
+import { DistributionList } from "./DistributionList";
 
 const music: GroupShare = { key: 1, label: "音樂", icon: "🎵", totals: { TWD: 25000 }, twdCents: 25000, share: 0.25 };
 const video: GroupShare = {
@@ -13,7 +13,7 @@ const video: GroupShare = {
   share: 0.75,
 };
 
-/** Nine TWD 100 groups, one more than the chart has hues for. */
+/** Nine TWD 100 groups, one more than the list shows. */
 const nine: GroupShare[] = Array.from({ length: 9 }, (_, index) => ({
   key: index + 1,
   label: `類別 ${index + 1}`,
@@ -23,12 +23,19 @@ const nine: GroupShare[] = Array.from({ length: 9 }, (_, index) => ({
   share: 1 / 9,
 }));
 
-describe("DistributionChart", () => {
-  const tests: { name: string; groups: GroupShare[]; expectedItems: string[]; expectedPending: boolean }[] = [
+describe("DistributionList", () => {
+  const tests: {
+    name: string;
+    groups: GroupShare[];
+    expectedItems: string[];
+    expectedBars: number;
+    expectedPending: boolean;
+  }[] = [
     {
       name: "lists each group's total and share",
       groups: [music, video],
       expectedItems: ["🎵 音樂NT$ 25025%", "影音串流NT$ 75075%"],
+      expectedBars: 2,
       expectedPending: false,
     },
     {
@@ -38,27 +45,30 @@ describe("DistributionChart", () => {
         { ...video, share: 0 },
       ],
       expectedItems: ["🎵 音樂US$ 15.49", "影音串流NT$ 750"],
+      expectedBars: 0,
       expectedPending: true,
     },
     {
-      name: "merges groups beyond its hues into 其他",
+      name: "merges groups beyond its limit into 其他",
       groups: nine,
       expectedItems: [...Array.from({ length: 7 }, (_, index) => `類別 ${index + 1}NT$ 10011%`), "其他NT$ 20022%"],
+      expectedBars: 8,
       expectedPending: false,
     },
   ];
 
   for (const tt of tests) {
     it(tt.name, () => {
-      render(<DistributionChart title="依類別" groups={tt.groups} />);
+      render(<DistributionList title="依類型" groups={tt.groups} />);
 
-      expect(screen.getByRole("heading", { name: "依類別" })).toBeInTheDocument();
-      const legend = screen.getByRole("list", { name: "依類別" });
+      expect(screen.getByRole("heading", { name: "依類型" })).toBeInTheDocument();
+      const list = screen.getByRole("list", { name: "依類型" });
       expect(
-        within(legend)
+        within(list)
           .getAllByRole("listitem")
           .map((item) => item.textContent),
       ).toEqual(tt.expectedItems);
+      expect(list.querySelectorAll("li > [aria-hidden]")).toHaveLength(tt.expectedBars);
       expect(screen.queryByText(/匯率載入中/) !== null).toBe(tt.expectedPending);
     });
   }

@@ -320,13 +320,13 @@ describe("HomeView", () => {
     { name: "closing the report removes it", clicks: ["年度報表", "關閉報表"], expectedDialogs: [], expectedCalls: {} },
     {
       name: "the header menu opens the notification settings",
-      clicks: ["資料備份", "通知設定"],
+      clicks: ["更多選項", "通知設定"],
       expectedDialogs: ["通知設定"],
       expectedCalls: {},
     },
     {
       name: "closing the notification settings removes them",
-      clicks: ["資料備份", "通知設定", "關閉通知設定"],
+      clicks: ["更多選項", "通知設定", "關閉通知設定"],
       expectedDialogs: [],
       expectedCalls: {},
     },
@@ -516,7 +516,7 @@ describe("HomeView backup", () => {
       name: "the header menu exports a backup",
       pendingImport: null,
       steps: [
-        () => fireEvent.click(screen.getByRole("button", { name: "資料備份" })),
+        () => fireEvent.click(screen.getByRole("button", { name: "更多選項" })),
         () => fireEvent.click(screen.getByRole("menuitem", { name: "匯出備份" })),
       ],
       expectedDialogs: [],

@@ -1,0 +1,37 @@
+@theme {
+  --color-leaf-100: #d9ecd2;
+  --color-leaf-500: #4e9a4a;
+  --color-leaf-600: #3f8540;
+  --color-leaf-800: #2a5a2c;
+  --color-coin-100: #fff3cc;
+  --color-coin-400: #f5c33b;
+  --color-coin-600: #8a6200;
+  --color-ink: #24321f;
+  --color-ink-soft: #5b6b55;
+  --color-berry: #a93b30;
+  --color-tide-400: #5b8fd1;
+  --color-tide-600: #2f5f9e;
+
+  --color-berry-dark: #8c3027;
+
+  /* Flat fills: the leaf-tinted page, the cards on it, and hovered or nested areas. */
+  --color-page: #f4f8ef;
+  --color-surface: #fafcf5;
+  --color-raised: #f0f2ee;
+
+  /* Hairlines: dividers between content, and the stronger border of controls. */
+  --color-line: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--color-ink) 16%, transparent);
+
+  --radius-control: 0.5rem;
+  --radius-row: 0.75rem;
+  --radius-card: 1rem;
+
+  --shadow-popup: 0 8px 24px rgb(0 0 0 / 0.1);
+
+  /* System fonts only, naming a Traditional Chinese face for each platform. */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+    "Noto Sans CJK TC", sans-serif;
+  --font-num: var(--font-sans);
+}

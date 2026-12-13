@@ -13,7 +13,7 @@ export function ReminderBadge({ reminders }: { reminders: RemindersDto }) {
   if (summary === null) return null;
 
   return (
-    <span role="img" aria-label={summary} title={summary} className="inline-flex shrink-0 text-leaf-600">
+    <span role="img" aria-label={summary} title={summary} className="inline-flex shrink-0 text-ink-soft">
       <BellIcon width={16} height={16} />
     </span>
   );
