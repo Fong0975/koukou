@@ -34,7 +34,7 @@ function MenuItem({ icon, onClick, disabled, className = "", children }: MenuIte
     <button
       type="button"
       role="menuitem"
-      className={`flex items-center gap-2 rounded-control px-3 py-2 text-left whitespace-nowrap hover:bg-leaf-100/80 disabled:opacity-55 ${className}`}
+      className={`flex items-center gap-2 rounded-control px-3 py-2 text-left whitespace-nowrap hover:bg-raised disabled:opacity-55 ${className}`}
       onClick={onClick}
       disabled={disabled}
     >

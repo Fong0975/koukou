@@ -27,7 +27,7 @@ interface HeaderProps {
  * @param props.onExport - Saves all data to a backup file.
  * @param props.onImportFile - Reads a chosen backup file.
  * @param props.versionLabel - Overrides the displayed version (used by tests).
- * @param props.toolbarSlotRef - Receives the slot row inside the header's glass panel for the month bar.
+ * @param props.toolbarSlotRef - Receives the slot row inside the header for the month bar.
  */
 export function Header({
   onOpenList,
@@ -39,8 +39,8 @@ export function Header({
   toolbarSlotRef,
 }: HeaderProps) {
   return (
-    <header className="glass relative z-20 shrink-0">
-      <div className="flex items-center justify-between gap-3 py-2 pr-2 pl-3">
+    <header className="relative z-20 shrink-0">
+      <div className="flex items-center justify-between gap-3 py-2">
         <div className="flex items-center gap-2">
           <Image src="/logo192.png" alt="" width={40} height={40} priority className="cycle-turn" />
           {/* One baseline row so the subtitle and the version badge sit on the same text line. */}
@@ -49,7 +49,7 @@ export function Header({
               <span className="font-num text-2xl font-bold tracking-tight text-leaf-800">KouKou</span>
               <span className="hidden text-sm text-ink-soft sm:inline">扣扣帳本</span>
             </h1>
-            <span className="badge badge-leaf px-2 font-num text-xs" aria-label={`版本 ${versionLabel}`}>
+            <span className="badge badge-neutral px-2 font-num text-xs" aria-label={`版本 ${versionLabel}`}>
               {versionLabel}
             </span>
           </div>

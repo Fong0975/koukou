@@ -33,6 +33,7 @@ export function AllSubscriptionsModal({
       title="所有扣款"
       onClose={onClose}
       widthClass="max-w-3xl"
+      tinted
       actions={
         showAdd && (
           <button type="button" className="btn btn-primary" onClick={listProps.onAdd}>

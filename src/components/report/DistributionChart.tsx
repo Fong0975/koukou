@@ -46,7 +46,7 @@ export function DistributionChart({ title, groups }: DistributionChartProps) {
                 endAngle={-270}
                 innerRadius="62%"
                 outerRadius="95%"
-                stroke="#fff"
+                stroke="var(--color-surface)"
                 strokeWidth={2}
               >
                 {shown.map((group, slot) => (

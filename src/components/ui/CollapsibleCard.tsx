@@ -21,7 +21,7 @@ interface CollapsibleCardProps {
 }
 
 /**
- * Glass card whose body folds away, leaving only the header and footer. It starts collapsed. The title is the
+ * Card whose body folds away, leaving only the header and footer. It starts collapsed. The title is the
  * toggle unless a separate `toggle` line is given.
  *
  * @param props.title - The card's heading.

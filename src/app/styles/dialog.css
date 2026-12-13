@@ -1,6 +1,5 @@
 dialog::backdrop {
   background: color-mix(in srgb, var(--color-ink) 28%, transparent);
-  backdrop-filter: blur(3px);
 }
 
 dialog[open] > .dialog-panel {

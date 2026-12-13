@@ -9,7 +9,7 @@ import { EmptyState } from "../ui/EmptyState";
 import { LoadErrorNotice } from "../ui/LoadErrorNotice";
 import { SubscriptionCard } from "./SubscriptionCard";
 
-const HEADING_CLASS = "mb-2 flex items-center gap-2 px-1 text-leaf-800";
+const HEADING_CLASS = "mb-2 flex items-center gap-2 px-1";
 
 export interface SubscriptionListProps {
   items: SubscriptionDto[];

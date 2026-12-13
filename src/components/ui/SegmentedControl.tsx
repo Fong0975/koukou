@@ -28,7 +28,7 @@ export function SegmentedControl<T extends string>({
   const options = Object.keys(labels) as T[];
 
   return (
-    <div role="radiogroup" {...aria} className={`flex rounded-row bg-leaf-100/70 p-1 ${className}`}>
+    <div role="radiogroup" {...aria} className={`flex rounded-row bg-raised p-1 ${className}`}>
       {options.map((option) => (
         <button
           key={option}
@@ -37,7 +37,7 @@ export function SegmentedControl<T extends string>({
           aria-checked={value === option}
           onClick={() => onChange(option)}
           className={`touch-target rounded-control px-3 py-1 text-sm ${
-            value === option ? "bg-white text-leaf-800 shadow-sm" : "text-ink-soft"
+            value === option ? "bg-surface text-leaf-800 shadow-sm" : "text-ink-soft"
           }`}
         >
           {labels[option]}

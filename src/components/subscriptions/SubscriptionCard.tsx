@@ -21,7 +21,7 @@ interface SubscriptionCardProps {
 }
 
 /**
- * Wide glass card for one recurring payment: name (with a bell when it has active LINE reminders), billing days,
+ * Wide card for one recurring payment: name (with a bell when it has active LINE reminders), billing days,
  * payment method, end date and note on the left, amount and edit/delete actions on the right. Stacks
  * vertically on narrow screens. The category is shown only with `showCategory`, since cards are normally listed
  * under their category heading. A paused or ended subscription is greyed, its billing days included, and carries a status pill; an ended one

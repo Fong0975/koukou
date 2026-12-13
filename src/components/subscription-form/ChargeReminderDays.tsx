@@ -85,7 +85,7 @@ export function ChargeReminderDays({ days, onChange }: ChargeReminderDaysProps) 
           {days.map((day) => {
             const label = formatReminderChip(day);
             return (
-              <li key={day} className="badge badge-leaf gap-0.5 pr-0.5">
+              <li key={day} className="badge badge-neutral gap-0.5 pr-0.5">
                 <span className="font-num">{label}</span>
                 <button
                   type="button"

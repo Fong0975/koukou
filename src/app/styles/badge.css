@@ -4,8 +4,8 @@
     @apply inline-flex items-center rounded-full px-3 py-0.5 text-sm;
   }
 
-  .badge-leaf {
-    @apply bg-leaf-100/80 text-leaf-800;
+  .badge-neutral {
+    @apply bg-raised text-ink;
   }
 
   .badge-coin {

@@ -7,12 +7,24 @@ describe("Modal", () => {
     name: string;
     act: (dialog: HTMLElement) => void;
     expectedCloses: number;
+    tinted?: boolean;
   }[] = [
     { name: "opens as a modal dialog without closing", act: () => {}, expectedCloses: 0 },
     {
       name: "close button calls onClose",
       act: () => fireEvent.click(screen.getByRole("button", { name: "關閉" })),
       expectedCloses: 1,
+    },
+    {
+      name: "keeps the card color by default",
+      act: (dialog) => expect(dialog.firstElementChild).not.toHaveClass("bg-page"),
+      expectedCloses: 0,
+    },
+    {
+      name: "tints the panel when asked",
+      tinted: true,
+      act: (dialog) => expect(dialog.firstElementChild).toHaveClass("bg-page"),
+      expectedCloses: 0,
     },
     { name: "clicking the backdrop calls onClose", act: (dialog) => fireEvent.click(dialog), expectedCloses: 1 },
     {
@@ -45,7 +57,7 @@ describe("Modal", () => {
     it(tt.name, () => {
       const onClose = vi.fn();
       const { unmount } = render(
-        <Modal title="新增扣款" onClose={onClose} actions={<button type="button">動作</button>}>
+        <Modal title="新增扣款" onClose={onClose} actions={<button type="button">動作</button>} tinted={tt.tinted}>
           <p>內容</p>
         </Modal>,
       );

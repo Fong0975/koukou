@@ -12,13 +12,13 @@ interface MonthToolbarProps {
 
 /**
  * Row showing the visible month's title, the month picker and a button that jumps back to the current month.
- * It has no panel of its own: it is rendered inside the sticky header's glass panel so both read as one block.
+ * It has no panel of its own: it is rendered inside the sticky header so both stay in view together.
  */
 export function MonthToolbar({ titleId, cursor, today, onChange }: MonthToolbarProps) {
   const isCurrentMonth = cursor.year === today.year && cursor.month === today.month;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-1 pb-2 sm:px-7">
+    <div className="flex flex-wrap items-center justify-between gap-3 pt-1 pb-2">
       <div className="flex items-center gap-3">
         <h2 id={titleId} className="font-num text-lg font-semibold">
           {cursor.year} 年 {cursor.month} 月

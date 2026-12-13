@@ -8,7 +8,7 @@ export const AXIS_TICK = { fontSize: 12, fill: "var(--color-ink-soft)" };
 export const TOOLTIP_STYLE: CSSProperties = {
   border: "1px solid var(--color-line)",
   borderRadius: "var(--radius-row)",
-  background: "rgb(255 255 255 / 0.95)",
+  background: "var(--color-surface)",
   boxShadow: "var(--shadow-popup)",
   color: "var(--color-ink)",
   fontSize: "0.75rem",

@@ -27,7 +27,6 @@
   .btn-primary {
     background: var(--color-leaf-600);
     color: #fff;
-    box-shadow: 0 6px 16px -8px rgb(42 90 44 / 0.7);
   }
 
   .btn-primary:hover:not(:disabled) {
@@ -35,28 +34,28 @@
   }
 
   .btn-ghost {
-    background: rgb(255 255 255 / 0.6);
+    background: var(--color-surface);
     color: var(--color-ink);
     border: 1px solid var(--color-line-strong);
   }
 
   .btn-ghost:hover:not(:disabled) {
-    background: rgb(255 255 255 / 0.9);
+    background: var(--color-raised);
   }
 
-  /* Tinted secondary action, so it reads as a button on white panels without competing with the primary one. */
+  /* Filled secondary action, so it reads as a button on panels without competing with the primary one. */
   .btn-soft {
-    background: var(--color-leaf-100);
-    color: var(--color-leaf-800);
+    background: var(--color-raised);
+    color: var(--color-ink);
     border: 1px solid var(--color-line-strong);
   }
 
   .btn-soft:hover:not(:disabled) {
-    background: var(--color-leaf-300);
+    background: color-mix(in srgb, var(--color-ink) 10%, var(--color-raised));
   }
 
   .btn-soft:disabled {
-    background: rgb(0 0 0 / 0.06);
+    background: var(--color-raised);
     color: var(--color-ink-soft);
     border-color: transparent;
   }
@@ -64,7 +63,8 @@
   /* Compact variants for controls that sit beside a heading rather than being the main action. */
   .btn-sm {
     min-height: 2rem;
-    padding: 0.25rem 0.75rem;
+    /* The extra bottom padding lifts Chinese text, which otherwise sits low in so short a button. */
+    padding: 0.25rem 0.75rem 0.375rem;
     font-size: 0.8125rem;
   }
 
@@ -87,7 +87,7 @@
   }
 
   .icon-btn:hover:not(:disabled) {
-    background: rgb(255 255 255 / 0.85);
+    background: var(--color-raised);
     color: var(--color-ink);
   }
 

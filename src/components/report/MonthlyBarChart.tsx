@@ -15,7 +15,7 @@ interface MonthlyBarChartProps {
 
 // Chart props kept at module level so a re-render passes recharts the same objects and functions.
 const MARGIN = { top: 16, right: 8, bottom: 0, left: 0 };
-const CURSOR = { fill: "var(--color-leaf-500)", fillOpacity: 0.08 };
+const CURSOR = { fill: "var(--color-ink)", fillOpacity: 0.06 };
 const BAR_RADIUS: [number, number, number, number] = [4, 4, 0, 0];
 const AVERAGE_LABEL = { value: "平均", position: "insideTopRight", ...AXIS_TICK } as const;
 const formatTick = (value: number) => value.toLocaleString("en-US");

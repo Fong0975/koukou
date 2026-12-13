@@ -11,10 +11,12 @@ export interface ModalProps {
   actions?: ReactNode;
   /** Max width utility for the panel. */
   widthClass?: string;
+  /** Gives the panel the page's tint, so the cards inside it stand out. */
+  tinted?: boolean;
 }
 
 /**
- * Glass dialog built on the native <dialog>, which provides focus trapping,
+ * Dialog built on the native <dialog>, which provides focus trapping,
  * Esc-to-close and inert background for free. Mount it to open; unmount to close.
  * The header (title, actions and close button) stays put while only the body below it
  * scrolls: the browser's default `max-height` and `overflow: auto` on <dialog> are lifted
@@ -24,8 +26,9 @@ export interface ModalProps {
  * @param props.onClose - Called on the close button, Esc or a backdrop click.
  * @param props.actions - Extra header controls placed before the close button.
  * @param props.widthClass - Max width utility for the panel.
+ * @param props.tinted - Uses the page's tint for the panel instead of the card color.
  */
-export function Modal({ title, onClose, children, actions, widthClass = "max-w-lg" }: ModalProps) {
+export function Modal({ title, onClose, children, actions, widthClass = "max-w-lg", tinted = false }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -48,7 +51,9 @@ export function Modal({ title, onClose, children, actions, widthClass = "max-w-l
       }}
       className={`m-auto max-h-none w-[calc(100%-2rem)] ${widthClass} overflow-visible bg-transparent p-0 text-ink`}
     >
-      <div className="dialog-panel glass flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden bg-white/80">
+      <div
+        className={`dialog-panel glass flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden ${tinted ? "bg-page" : ""}`}
+      >
         <div className="flex shrink-0 items-center justify-between gap-4 px-6 pt-6 pb-5 sm:px-7 sm:pt-7">
           <h2 id={titleId} className="text-xl font-semibold">
             {title}
