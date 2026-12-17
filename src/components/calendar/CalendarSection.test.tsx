@@ -104,8 +104,8 @@ describe("CalendarSection", () => {
         expect(figure("2026 年度總計")?.textContent).toBe("NT$ 4,230");
         expect(figure("扣款小計")?.textContent).toBe("NT$ 320");
         const popups = (total: string) => screen.queryAllByRole("button", { name: `${total}，查看換算前金額` });
-        // The headline and the charge subtotal, then the headline, the category and the payment method.
-        expect(popups("NT$ 320")).toHaveLength(2);
+        // The headline, the date group and the charge subtotal, then the headline, the category and the payment method.
+        expect(popups("NT$ 320")).toHaveLength(3);
         expect(popups("NT$ 4,230")).toHaveLength(1);
         openTab("小計");
         expect(popups("NT$ 320")).toHaveLength(3);

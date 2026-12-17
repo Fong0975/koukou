@@ -41,11 +41,7 @@ export function ChargeGroupSection({ group, order, rates }: ChargeGroupSectionPr
         <h3 id={titleId} className="font-semibold">
           <IconLabel icon={group.icon} label={group.label} />
         </h3>
-        <ConvertedAmounts
-          totals={group.totals}
-          twdCents={convertedTwdCents(group.occurrences, rates)}
-          className="items-end text-ink-soft"
-        />
+        <ConvertedAmounts totals={group.totals} twdCents={convertedTwdCents(group.occurrences, rates)} layout="popup" />
       </div>
       <ul aria-labelledby={titleId} className="divided-list">
         {group.charges.map((charge) => (
