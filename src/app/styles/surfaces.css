@@ -67,6 +67,11 @@
     text-align: left;
   }
 
+  /* Roomier popup for lists of names beside amounts; capped by the viewport so it stays on narrow screens. */
+  .popup-wide {
+    max-width: min(16rem, 68vw);
+  }
+
   /* Dashed panel holding a form opened in place, e.g. a quick-add or the resubscribe form. */
   .inline-panel {
     @apply rounded-row border border-dashed border-line-strong bg-raised p-3;

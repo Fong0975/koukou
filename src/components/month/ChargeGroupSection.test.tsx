@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { chargeGroups, type ChargeOrder } from "@/lib/billing/chargeGroups";
 import { makeCategory, makeOccurrence, makeSubscription } from "@/test/fixtures";
@@ -16,6 +16,8 @@ describe("ChargeGroupSection", () => {
     rates?: ExchangeRateDto[];
     expectedHeading: string;
     expectedSubtotal: string;
+    /** What the subtotal's popup lists, omitted when it has none. */
+    expectedBreakdown?: string[];
     expectedRows: string[];
   }[] = [
     {
@@ -27,11 +29,12 @@ describe("ChargeGroupSection", () => {
     },
     {
       // 15.49 × 32 = 495.68 → 496; 390 + 496 = 886.
-      name: "with rates the subtotal is in TWD with what it was converted from",
+      name: "with rates the subtotal is in TWD, keeping what it was converted from in a popup",
       order: "date",
       rates: [{ date: "2026-01-01", rate: 32 }],
       expectedHeading: "1/1（四）",
-      expectedSubtotal: "NT$ 886(NT$ 390, US$ 15.49)",
+      expectedSubtotal: "NT$ 886",
+      expectedBreakdown: ["NT$ 390", "US$ 15.49 (NT$ 496)"],
       expectedRows: ["Netflix🎬 影音串流NT$ 390", "Spotify🎵 音樂US$ 15.49≈ NT$ 496"],
     },
     {
@@ -57,6 +60,19 @@ describe("ChargeGroupSection", () => {
           .getAllByRole("listitem")
           .map((li) => li.textContent),
       ).toEqual(tt.expectedRows);
+
+      const info = screen.queryByRole("button", { name: `${tt.expectedSubtotal}，查看換算前金額` });
+      if (!tt.expectedBreakdown) {
+        expect(info).not.toBeInTheDocument();
+        return;
+      }
+      fireEvent.click(info!);
+      const breakdown = screen.getByRole("list", { name: "換算前金額" });
+      expect(
+        within(breakdown)
+          .getAllByRole("listitem")
+          .map((li) => li.textContent),
+      ).toEqual(tt.expectedBreakdown);
     });
   }
 });

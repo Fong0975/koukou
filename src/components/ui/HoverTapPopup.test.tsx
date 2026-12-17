@@ -9,6 +9,7 @@ describe("HoverTapPopup", () => {
     name: string;
     align: PopupAlign;
     placement?: PopupPlacement;
+    popupClassName?: string;
     click: boolean;
     expectedClasses: string[] | null;
   }[] = [
@@ -28,12 +29,25 @@ describe("HoverTapPopup", () => {
       expectedClasses: ["left-1/2", "-translate-x-1/2"],
     },
     { name: "lines the popup up with the end edge", align: "end", click: true, expectedClasses: ["right-0"] },
+    {
+      name: "adds the extra popup classes",
+      align: "start",
+      popupClassName: "popup-wide",
+      click: true,
+      expectedClasses: ["popup-wide"],
+    },
   ];
 
   for (const tt of tests) {
     it(tt.name, () => {
       render(
-        <HoverTapPopup label="詳細" align={tt.align} placement={tt.placement} trigger={<span>NT$ 1,500</span>}>
+        <HoverTapPopup
+          label="詳細"
+          align={tt.align}
+          placement={tt.placement}
+          popupClassName={tt.popupClassName}
+          trigger={<span>NT$ 1,500</span>}
+        >
           <p>popup</p>
         </HoverTapPopup>,
       );

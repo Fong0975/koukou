@@ -34,6 +34,7 @@ export function HiddenChipsPopup({ chips, align, placement }: HiddenChipsPopupPr
       placement={placement}
       triggerClassName="cal-chip cal-chip-more w-full"
       trigger={`+${chips.length}`}
+      popupClassName="popup-wide"
     >
       <div className="flex flex-col gap-3">
         {groupChips(chips).map(({ variant, heading, chips: members }) => (
