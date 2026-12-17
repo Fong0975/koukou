@@ -25,6 +25,8 @@ interface HoverTapPopupProps {
   /** Extra classes for the wrapper, which is positioned so the popup can sit under it. */
   className?: string;
   triggerClassName?: string;
+  /** Extra classes for the popup. */
+  popupClassName?: string;
   /** Content of the popup. */
   children: ReactNode;
 }
@@ -38,6 +40,7 @@ interface HoverTapPopupProps {
  * @param props.placement - Side the popup opens on.
  * @param props.className - Extra classes for the wrapper.
  * @param props.triggerClassName - Classes for the trigger button.
+ * @param props.popupClassName - Extra classes for the popup.
  * @param props.children - The popup's content.
  */
 export function HoverTapPopup({
@@ -47,6 +50,7 @@ export function HoverTapPopup({
   placement = "below",
   className = "",
   triggerClassName,
+  popupClassName = "",
   children,
 }: HoverTapPopupProps) {
   const popupId = useId();
@@ -67,7 +71,7 @@ export function HoverTapPopup({
       {open && (
         <div
           id={popupId}
-          className={`popup ${ALIGN_CLASSES[align]} ${placement === "above" ? "top-auto bottom-full mt-0 mb-1" : ""}`}
+          className={`popup ${ALIGN_CLASSES[align]} ${placement === "above" ? "top-auto bottom-full mt-0 mb-1" : ""} ${popupClassName}`}
         >
           {children}
         </div>
